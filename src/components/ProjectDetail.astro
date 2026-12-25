@@ -1,0 +1,66 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import { experiences, methods, themes } from '../data/profile';
+import { getProjects } from '../lib/projects';
+import { formatMonth, localizedHref, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+const p = projects.find((x) => x.slug === slug)!;
+const { Content } = await render(p.entry);
+const inst = experiences.filter((e) => p.institutions.includes(e.id));
+const related = projects
+  .filter((x) => x.slug !== p.slug)
+  .map((x) => ({
+    x,
+    score:
+      x.themes.filter((k) => p.themes.includes(k)).length +
+      (p.ledTo.includes(x.slug) || x.ledTo.includes(p.slug) ? 2 : 0),
+  }))
+  .filter((r) => r.score > 0)
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 3)
+  .map((r) => r.x);
+const when = `${formatMonth(p.date, lang)}${p.end ? ` – ${formatMonth(p.end, lang)}` : ''}`;
+---
+<Base lang={lang} path={`/projects/${slug}/`} title={p.title} description={p.summary}>
+  <a class="back" href={localizedHref('/projects/', lang)}>← {t('project.back')}</a>
+  {!p.translated && <p class="notice">{t('project.notTranslated')}</p>}
+  <article class="project" lang={p.lang}>
+    <header class="project-head">
+      <p class="project-meta">
+        <span>{when}</span>
+        <span class="status">{t(`status.${p.status}`)}</span>
+        {inst.map((e) => <span>{e.org[lang]}</span>)}
+      </p>
+      <h1>{p.title}</h1>
+      <p class="lede">{p.summary}</p>
+      <p class="tags">
+        {p.themes.map((k) => <span class="tag tag-theme">{themes[k][lang]}</span>)}
+        {p.methods.map((k) => <span class="tag tag-method">{methods[k][lang]}</span>)}
+      </p>
+    </header>
+    {p.role && (
+      <p class="role"><strong>{t('project.role')}:</strong> {p.role}</p>
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+    {p.links.length > 0 && (
+      <section class="links">
+        <h2 class="section-label">{t('project.links')}</h2>
+        <ul>{p.links.map((l) => <li><a href={l.url}>{l.label} ↗</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+  {related.length > 0 && (
+    <section>
+      <h2 class="section-label">{t('project.related')}</h2>
+      <div class="card-grid">{related.map((r) => <ProjectCard project={r} lang={lang} />)}</div>
+    </section>
+  )}
+</Base>

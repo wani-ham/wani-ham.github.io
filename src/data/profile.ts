@@ -1,0 +1,208 @@
+import type { Lang } from '../i18n/ui';
+
+type T = Record<Lang, string>;
+
+/* ------------------------------------------------------------------ *
+ * Everything about you that is not a project lives in this file.
+ * ------------------------------------------------------------------ */
+
+export const person = {
+  name: 'Taewan (Wani) Ham',
+  nameShort: 'Wani Ham',
+  tagline: {
+    en: 'Engineer by training, working on the politics of emerging technology: quantum, information integrity and geoeconomics.',
+    ko: '전자공학을 전공했고, 지금은 양자 기술·정보 무결성·지경학 등 신기술을 둘러싼 정치를 다룹니다.',
+    fr: 'Ingénieur de formation, je travaille sur les enjeux politiques des technologies émergentes : quantique, intégrité de l’information, géoéconomie.',
+  } satisfies T,
+  about: {
+    en: [
+      'I studied Electrical and Electronics Engineering at Yonsei University, with a minor in Political Science and International Studies. Through QIYA, I took part in a joint research project with Brookhaven National Laboratory implementing the Quantum Approximate Optimization Algorithm (QAOA) on IBM’s 127-qubit quantum computer, and my capstone used deep reinforcement learning to optimise network resource allocation.',
+      'I am now doing a master’s in Technology & Global Affairs at Sciences Po (PSIA) in Paris, concentrating on Global Risk and European Studies. The thread through my work is technology as a lever of power and public discourse: who builds it, who governs it, and what it does to how people form opinions.',
+    ],
+    ko: [
+      '연세대학교에서 전기전자공학을 전공하고 정치외교학을 부전공했습니다. 양자정보학회 QIYA에서 브룩헤이븐 국립연구소와의 공동 연구에 참여해 IBM 127큐비트 양자컴퓨터에 양자 근사 최적화 알고리즘(QAOA)을 구현했고, 졸업 프로젝트에서는 심층 강화학습으로 네트워크 자원 할당을 최적화했습니다.',
+      '지금은 파리 시앙스포(PSIA)에서 기술과 국제관계(Technology & Global Affairs) 석사 과정을 밟으며 글로벌 리스크와 유럽학을 집중적으로 공부하고 있습니다. 제 작업을 관통하는 질문은 기술이 권력과 여론을 움직이는 지렛대라는 점입니다. 누가 만들고, 누가 규율하며, 사람들이 생각을 형성하는 방식에 어떤 영향을 미치는가.',
+    ],
+    fr: [
+      'J’ai étudié le génie électrique et électronique à l’université Yonsei, avec une mineure en science politique et études internationales. Au sein de QIYA, j’ai participé à un projet de recherche conjoint avec le Brookhaven National Laboratory visant à implémenter l’algorithme QAOA (Quantum Approximate Optimization Algorithm) sur l’ordinateur quantique IBM de 127 qubits ; mon projet de fin d’études utilisait l’apprentissage par renforcement profond pour optimiser l’allocation des ressources réseau.',
+      'Je suis aujourd’hui en master Technology & Global Affairs à Sciences Po (PSIA), à Paris, avec une concentration en Global Risk et études européennes. Le fil conducteur de mon travail : la technologie comme levier de pouvoir et de débat public — qui la construit, qui la gouverne, et ce qu’elle change à la manière dont chacun se forge une opinion.',
+    ],
+  } satisfies Record<Lang, string[]>,
+  languages: {
+    en: 'Korean (native) · English (fluent, C2) · French (intermediate, B1–B2)',
+    ko: '한국어 (모국어) · 영어 (유창, C2) · 프랑스어 (중급, B1–B2)',
+    fr: 'Coréen (langue maternelle) · anglais (courant, C2) · français (intermédiaire, B1–B2)',
+  } satisfies T,
+  outside: {
+    en: 'Photography (Honorable Mention, Tokyo International Foto Awards 2024), cinema, classical clarinet, swimming and table tennis.',
+    ko: '사진 (2024 도쿄 국제 사진상 가작), 영화, 클래식 클라리넷, 수영, 탁구.',
+    fr: 'Photographie (mention honorable aux Tokyo International Foto Awards 2024), cinéma, clarinette classique, natation et tennis de table.',
+  } satisfies T,
+  // Leave a field empty ('') to hide it.
+  contact: {
+    email: 'taewan.ham@sciencespo.fr',
+    linkedin: 'https://www.linkedin.com/in/taewan-ham',
+    github: '',
+  },
+};
+
+/* Experience: shown on Home and as institution nodes on the map. --- */
+export type Experience = {
+  id: string; // also the node id used in project frontmatter `institutions:`
+  kind: 'education' | 'work' | 'association';
+  org: T;
+  role: T;
+  start: string; // 'YYYY-MM'
+  end?: string; // 'YYYY-MM', omit if ongoing
+  partOf?: string; // id of a parent institution, draws a link on the map
+  showOnHome?: boolean;
+};
+
+export const experiences: Experience[] = [
+  {
+    id: 'sciences-po',
+    kind: 'education',
+    org: { en: 'Sciences Po, Paris', ko: '시앙스포 (파리)', fr: 'Sciences Po, Paris' },
+    role: {
+      en: 'Master in Technology & Global Affairs, PSIA · Global Risk and European Studies',
+      ko: '기술과 국제관계 석사, PSIA · 글로벌 리스크 및 유럽학',
+      fr: 'Master Technology & Global Affairs, PSIA · Global Risk et études européennes',
+    },
+    start: '2026-09',
+    showOnHome: true,
+  },
+  {
+    id: 'ibm-qgss',
+    kind: 'education',
+    org: { en: 'IBM Quantum Global Summer School', ko: 'IBM 퀀텀 글로벌 여름학교', fr: 'IBM Quantum Global Summer School' },
+    role: {
+      en: 'Circuits, algorithms and noise mitigation in Qiskit · Quantum Fundamentals badge',
+      ko: 'Qiskit 기반 회로·알고리즘·노이즈 완화 · Quantum Fundamentals 인증',
+      fr: 'Circuits, algorithmes et atténuation du bruit avec Qiskit · badge Quantum Fundamentals',
+    },
+    start: '2026-07',
+    end: '2026-08',
+    showOnHome: true,
+  },
+  {
+    id: 'unesco',
+    kind: 'work',
+    org: {
+      en: 'Korean National Commission for UNESCO',
+      ko: '유네스코한국위원회',
+      fr: 'Commission nationale coréenne pour l’UNESCO',
+    },
+    role: {
+      en: 'Intern, UNESCO Policy and Agenda Center',
+      ko: '인턴, 유네스코 정책·의제 센터',
+      fr: 'Stagiaire, UNESCO Policy and Agenda Center',
+    },
+    start: '2024-09',
+    end: '2024-12',
+    showOnHome: true,
+  },
+  {
+    id: 'rok-army',
+    kind: 'work',
+    org: { en: 'Republic of Korea Army', ko: '대한민국 육군', fr: 'Armée de la République de Corée' },
+    role: {
+      en: 'Sergeant, 37th Infantry Division · English translator and logistics coordinator',
+      ko: '병장, 제37보병사단 · 영어 통역 및 군수 담당',
+      fr: 'Sergent, 37e division d’infanterie · traducteur anglais et coordinateur logistique',
+    },
+    start: '2021-02',
+    end: '2022-08',
+    showOnHome: true,
+  },
+  {
+    id: 'yonsei',
+    kind: 'education',
+    org: { en: 'Yonsei University, Seoul', ko: '연세대학교', fr: 'Université Yonsei, Séoul' },
+    role: {
+      en: 'B.S. Electrical & Electronics Engineering, minor in Political Science and International Studies',
+      ko: '전기전자공학 학사, 정치외교학 부전공',
+      fr: 'Licence en génie électrique et électronique, mineure en science politique et études internationales',
+    },
+    start: '2020-03',
+    end: '2026-02',
+    showOnHome: true,
+  },
+  {
+    id: 'qiya',
+    kind: 'association',
+    org: { en: 'QIYA', ko: 'QIYA', fr: 'QIYA' },
+    role: {
+      en: 'Quantum Informatics at Yonsei Academy',
+      ko: '연세대 양자정보학회',
+      fr: 'Association d’informatique quantique, Yonsei',
+    },
+    start: '2025-08',
+    end: '2026-08',
+    partOf: 'yonsei',
+    showOnHome: true,
+  },
+  {
+    id: 'qisca',
+    kind: 'association',
+    org: { en: 'QISCA', ko: 'QISCA', fr: 'QISCA' },
+    role: {
+      en: 'Korean inter-university quantum student network',
+      ko: '전국 대학생 양자 연합',
+      fr: 'Réseau inter-universitaire coréen d’étudiants en quantique',
+    },
+    start: '2025-09',
+    partOf: 'yonsei',
+    showOnHome: true,
+  },
+  {
+    id: 'prometheus',
+    kind: 'association',
+    org: { en: 'Prometheus', ko: 'Prometheus', fr: 'Prometheus' },
+    role: {
+      en: 'Cinema club, Yonsei University',
+      ko: '연세대학교 영화 동아리',
+      fr: 'Ciné-club, université Yonsei',
+    },
+    start: '2020-03',
+    partOf: 'yonsei',
+    showOnHome: true,
+  },
+  {
+    id: 'cyber-assoc',
+    kind: 'association',
+    org: {
+      en: 'Sciences Po Cybersecurity Association',
+      ko: '시앙스포 사이버보안 학회',
+      fr: 'Association cybersécurité de Sciences Po',
+    },
+    role: { en: 'Wargame Team Officer', ko: '워게임 팀 임원', fr: 'Responsable de l’équipe wargame' },
+    start: '2026-10',
+    partOf: 'sciences-po',
+    showOnHome: true,
+  },
+];
+
+/* Themes and methods: the other node types on the map. ------------ */
+export const themes: Record<string, T> = {
+  quantum: { en: 'Quantum technology', ko: '양자 기술', fr: 'Technologies quantiques' },
+  'info-integrity': { en: 'Information integrity', ko: '정보 무결성', fr: 'Intégrité de l’information' },
+  geoeconomics: { en: 'Geoeconomics', ko: '지경학', fr: 'Géoéconomie' },
+  security: { en: 'Security & conflict', ko: '안보와 분쟁', fr: 'Sécurité et conflits' },
+  'east-asia': { en: 'East Asia', ko: '동아시아', fr: 'Asie de l’Est' },
+  'ai-environment': { en: 'AI & environment', ko: 'AI와 환경', fr: 'IA et environnement' },
+  ai: { en: 'AI', ko: '인공지능', fr: 'Intelligence artificielle' },
+};
+
+export const methods: Record<string, T> = {
+  qiskit: { en: 'Qiskit', ko: 'Qiskit', fr: 'Qiskit' },
+  'deep-rl': { en: 'Deep reinforcement learning', ko: '심층 강화학습', fr: 'Apprentissage par renforcement profond' },
+  'quantum-optimization': { en: 'Quantum optimisation', ko: '양자 최적화', fr: 'Optimisation quantique' },
+  'browser-extension': { en: 'Browser extension', ko: '브라우저 확장 프로그램', fr: 'Extension de navigateur' },
+  osint: { en: 'OSINT', ko: 'OSINT', fr: 'OSINT' },
+  'game-design': { en: 'Game design', ko: '게임 디자인', fr: 'Game design' },
+  'media-analysis': { en: 'Media analysis', ko: '미디어 분석', fr: 'Analyse des médias' },
+  'policy-analysis': { en: 'Policy analysis', ko: '정책 분석', fr: 'Analyse de politiques publiques' },
+  wargaming: { en: 'Wargaming', ko: '워게임', fr: 'Wargaming' },
+  'topic-modeling': { en: 'Topic modelling', ko: '토픽 모델링', fr: 'Modélisation thématique' },
+  'discourse-analysis': { en: 'Discourse analysis', ko: '담론 분석', fr: 'Analyse du discours' },
+};

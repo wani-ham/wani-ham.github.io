@@ -1,0 +1,38 @@
+---
+import { languages, localizedHref, useTranslations, type Lang } from '../i18n/ui';
+import { person } from '../data/profile';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const t = useTranslations(lang);
+const section = path.startsWith('/projects') ? 'projects' : 'home';
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href={localizedHref('/', lang)}>{person.nameShort}</a>
+    <nav aria-label="Main">
+      <a href={localizedHref('/', lang)} aria-current={section === 'home' ? 'page' : undefined}>{t('nav.home')}</a>
+      <a href={localizedHref('/projects/', lang)} aria-current={section === 'projects' ? 'page' : undefined}>{t('nav.projects')}</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      {(Object.keys(languages) as Lang[]).map((l) => (
+        <a
+          href={localizedHref(path, l)}
+          hreflang={l}
+          lang={l}
+          data-lang={l}
+          title={languages[l].name}
+          aria-current={l === lang ? 'true' : undefined}
+        >{languages[l].short}</a>
+      ))}
+    </div>
+  </div>
+</header>
+<script>
+  // Remember the language the visitor picks.
+  document.querySelectorAll<HTMLAnchorElement>('.lang-switch a').forEach((a) => {
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('lang', a.dataset.lang ?? 'en'); } catch {}
+    });
+  });
+</script>

@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import { themes } from '../data/profile';
+import { buildGraph, getProjects } from '../lib/projects';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+const graph = buildGraph(projects, lang);
+const usedThemes = Object.keys(themes).filter((k) => projects.some((p) => p.themes.includes(k)));
+const payload = {
+  ...graph,
+  lang,
+  i18n: {
+    open: t('project.open'),
+    connected: t('project.connected'),
+    kinds: {
+      project: t('kind.project'),
+      theme: t('kind.theme'),
+      method: t('kind.method'),
+      institution: t('kind.institution'),
+    },
+  },
+};
+---
+<Base lang={lang} path="/projects/" title={t('projects.title')} wide>
+  <section class="projects-head">
+    <div>
+      <h1>{t('projects.title')}</h1>
+      <p class="lede">{t('projects.subtitle')}</p>
+    </div>
+    <div class="view-switch" role="tablist" aria-label="View">
+      <button type="button" role="tab" data-view="map" aria-selected="true">{t('view.map')}</button>
+      <button type="button" role="tab" data-view="grid" aria-selected="false">{t('view.grid')}</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-map" data-view-panel="map">
+    <div class="map-shell">
+      <div class="map-stage">
+        <svg id="map" role="img" aria-label={t('projects.subtitle')}></svg>
+        <div class="map-year" aria-hidden="true"></div>
+        <div class="map-controls">
+          <button type="button" id="map-replay">↺ {t('map.replay')}</button>
+          <button type="button" id="map-skip">{t('map.skip')} ⏭</button>
+        </div>
+        <ul class="legend">
+          <li><span class="sw sw-project"></span>{t('kind.project')}</li>
+          <li><span class="sw sw-theme"></span>{t('kind.theme')}</li>
+          <li><span class="sw sw-method"></span>{t('kind.method')}</li>
+          <li><span class="sw sw-institution"></span>{t('kind.institution')}</li>
+        </ul>
+      </div>
+      <aside class="map-panel" id="map-panel" aria-live="polite">
+        <p class="panel-hint">{t('map.hint')}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="view-grid" data-view-panel="grid" hidden>
+    <div class="filters" role="group" aria-label="Filter">
+      <button type="button" class="chip" data-filter="" aria-pressed="true">{t('filter.all')}</button>
+      {usedThemes.map((k) => (
+        <button type="button" class="chip" data-filter={k} aria-pressed="false">{themes[k][lang]}</button>
+      ))}
+    </div>
+    <div class="card-grid">
+      {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+    </div>
+  </section>
+
+  <script type="application/json" id="graph-data" set:html={JSON.stringify(payload)} />
+</Base>
+
+<script>
+  import { initMap } from '../scripts/graph';
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.view-switch button');
+  const panels = document.querySelectorAll<HTMLElement>('[data-view-panel]');
+  let mapStarted = false;
+
+  function show(view: 'map' | 'grid', updateHash = true) {
+    buttons.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === view)));
+    panels.forEach((p) => (p.hidden = p.dataset.viewPanel !== view));
+    if (updateHash) history.replaceState(null, '', view === 'grid' ? '#grid' : location.pathname);
+    if (view === 'map' && !mapStarted) {
+      mapStarted = true;
+      initMap();
+    }
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.view as 'map' | 'grid')));
+
+  // Map on wide screens, grid on phones, unless the URL asks for one.
+  const wantsGrid = location.hash === '#grid' || !matchMedia('(min-width: 760px)').matches;
+  show(wantsGrid ? 'grid' : 'map', false);
+
+  // Theme filters for the grid.
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const cards = document.querySelectorAll<HTMLElement>('#view-grid .card');
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      const f = c.dataset.filter ?? '';
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+      cards.forEach((card) => {
+        card.hidden = !!f && !(card.dataset.themes ?? '').split(' ').includes(f);
+      });
+    }),
+  );
+</script>

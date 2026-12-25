@@ -1,0 +1,18 @@
+---
+import type { Project } from '../lib/projects';
+import { themes } from '../data/profile';
+import { formatMonth, localizedHref, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { project: Project; lang: Lang }
+const { project: p, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<a class="card" href={localizedHref(`/projects/${p.slug}/`, lang)} data-themes={p.themes.join(' ')}>
+  <span class="card-meta">
+    {formatMonth(p.date, lang)}
+    {p.status !== 'done' && <span class="status">{t(`status.${p.status}`)}</span>}
+  </span>
+  <span class="card-title" lang={p.lang}>{p.title}</span>
+  <span class="card-summary" lang={p.lang}>{p.summary}</span>
+  <span class="card-tags">{p.themes.map((k) => <span>{themes[k][lang]}</span>)}</span>
+</a>

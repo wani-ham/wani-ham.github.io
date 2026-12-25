@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { assetHref, languages, localizedHref, type Lang } from '../i18n/ui';
+import { person } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+  path: string; // language-free path of this page, e.g. '/projects/'
+  title?: string;
+  description?: string;
+  wide?: boolean;
+}
+const { lang, path, title, description, wide = false } = Astro.props;
+const fullTitle = title ? `${title} · ${person.nameShort}` : person.name;
+const desc = description ?? person.tagline[lang];
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href={assetHref('/favicon.svg')} type="image/svg+xml" />
+    {(Object.keys(languages) as Lang[]).map((l) => (
+      <link rel="alternate" hreflang={l} href={site + localizedHref(path, l)} />
+    ))}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <Header lang={lang} path={path} />
+    <main class:list={['page', { wide }]}>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
