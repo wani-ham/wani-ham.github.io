@@ -72,7 +72,7 @@ Scroll reveals and smooth page transitions are welcome (chosen).
 
 One page that visitors scroll through, with scroll-driven effects (chosen).
 
-1. **Name and introduction (chosen).** The name fills the first screen, then shrinks while the introduction darkens word by word. (proposed)
+1. **Name and introduction (chosen).** The name keeps one size (chosen). The introduction darkens word by word on scroll. (proposed)
 2. **About, education and experience (chosen).** A green line draws down each timeline. (proposed)
 3. **Selected projects (chosen).** Tier 1 projects as large cards that stack over each other (proposed), then a button to the projects page (chosen).
 4. **Network of Taewan (chosen).** Taewan in the centre, labelled Me / 나 / Moi (chosen) because the site speaks in the first person, linked to places, interests, skills and hobbies, drawn as scattered interactive 3D dust. Clicking a cluster zooms into it and shows what it connects to (chosen).

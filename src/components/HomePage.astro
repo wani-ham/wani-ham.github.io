@@ -45,6 +45,7 @@ const words = person.tagline[lang].split(' ');
       <p class="tagline" style={`--n: ${words.length}`}>
         {words.map((w, i) => <><span style={`--i: ${i}`}>{w}</span>{' '}</>)}
       </p>
+      {person.nameMeaning[lang] && <p class="name-meaning">{person.nameMeaning[lang]}</p>}
       {hasCV && <a class="button" href={assetHref('/cv.pdf')} download>{t('home.cv')}</a>}
       <a class="scroll-cue" href="#about">{t('home.about')} ↓</a>
     </div>

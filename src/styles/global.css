@@ -138,15 +138,14 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
 /* .scrolly is set on Home unless reduced motion is on; --p runs from 0 to 1 as an element scrolls (HomePage.astro). */
 .page:has(> .hero) { padding-top: 0; }
 .hero-pin { min-height: calc(100svh - var(--head)); padding-block: 2rem 5rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; position: relative; }
-.hero h1 { font-family: var(--serif-latin); font-size: clamp(2.8rem, 15vw, 9.5rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; margin: 0 0 0.75rem; }
+.hero h1 { font-family: var(--serif-latin); font-size: clamp(1.4rem, 7.5vw, 4.75rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; margin: 0 0 0.75rem; }
 .native-names { margin: 0 0 2.25rem; }
 .native-names svg { display: block; width: auto; height: clamp(1.6rem, 4vw, 2.9rem); margin-inline: auto; }
-.tagline { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.35; max-width: 46rem; margin: 0 0 2rem; }
+.tagline { font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.7rem); line-height: 1.4; max-width: 46rem; margin: 0 0 1.25rem; }
+.name-meaning { font-size: 0.95rem; color: var(--muted); max-width: 46rem; margin: 0 0 2rem; }
 .scroll-cue { position: absolute; left: 0; bottom: 2rem; font-size: 0.9rem; color: var(--muted); text-decoration: none; }
 .scrolly .hero { height: 190svh; }
 .scrolly .hero-pin { position: sticky; top: 0; }
-.scrolly .hero h1 { transform-origin: left bottom; scale: calc(1 - 0.5 * var(--p, 0)); }
-.scrolly .native-names { translate: calc(-25% * var(--p, 0)); } /* stays centred under the shrinking name */
 .scrolly .tagline span { color: color-mix(in srgb, var(--ink) calc(clamp(0, var(--p, 0) * var(--n) * 1.3 - var(--i), 1) * 100%), var(--muted)); }
 .scrolly .scroll-cue:not(:focus-visible) { opacity: calc(1 - 4 * var(--p, 0)); }
 .two-col, #projects { scroll-margin-top: 5rem; }

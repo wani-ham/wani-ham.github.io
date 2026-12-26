@@ -12,22 +12,34 @@ export const person = {
   nameHangul: '함태완',
   nameHanja: '咸泰完',
   tagline: {
-    en: 'Engineer by training, working on the politics of emerging technology: quantum, information integrity and geoeconomics.',
-    ko: '전자공학을 전공했고, 지금은 양자 기술·정보 무결성·지경학 등 신기술을 둘러싼 정치를 다룹니다.',
-    fr: 'Ingénieur de formation, je travaille sur les enjeux politiques des technologies émergentes : quantique, intégrité de l’information, géoéconomie.',
+    en: 'I was trained as an engineer. Now I work in the space between emerging technologies and the societies they land in. I want to answer the question of how technologies like quantum and AI can grow, reach new markets, and earn the trust to stay there. I believe that is how innovation becomes progress.',
+    ko: '제 출발은 엔지니어였습니다. 하지만 지금 제 관심은 과학기술 자체보다 그 기술이 우리 사회와 만나는 과정에 있습니다. 인공지능이나 양자 기술이 어떻게 성장해 새로운 시장을 만들고, 공동체의 신뢰를 얻어 지속 가능한 변화를 만들 수 있을지 그 답을 찾고 있습니다. 혁신이 세상의 진보가 되는 가능성에 이바지하고 싶습니다.',
+    fr: 'J’ai une formation d’ingénieur. Aujourd’hui, je travaille à la rencontre des technologies émergentes et des sociétés qui les accueillent. Je veux comprendre comment des technologies comme le quantique et l’IA peuvent se développer, atteindre de nouveaux marchés et gagner la confiance nécessaire pour y rester. Je crois que c’est ainsi que l’innovation devient progrès.',
+  } satisfies T,
+  // Small line under the tagline. Leave a language empty ('') to hide it.
+  nameMeaning: {
+    en: 'My parents gave me a Korean name that means peace, generosity, and completeness. I try to live up to it.',
+    ko: '',
+    fr: 'Mes parents m’ont donné un prénom coréen qui signifie paix, générosité et plénitude. J’essaie d’en être digne.',
   } satisfies T,
   about: {
     en: [
-      'I studied Electrical and Electronics Engineering at Yonsei University, with a minor in Political Science and International Studies. Through QIYA, I took part in a joint research project with Brookhaven National Laboratory implementing the Quantum Approximate Optimization Algorithm (QAOA) on IBM’s 127-qubit quantum computer, and my capstone used deep reinforcement learning to optimise network resource allocation.',
-      'I am now doing a master’s in Technology & Global Affairs at Sciences Po (PSIA) in Paris, concentrating on Global Risk and European Studies. The thread through my work is technology as a lever of power and public discourse: who builds it, who governs it, and what it does to how people form opinions.',
+      'I studied Electrical and Electronics Engineering at Yonsei University, with a minor in Political Science and International Studies. There I worked on a joint research project with Brookhaven National Laboratory, running a quantum optimisation algorithm on IBM’s 127-qubit computer. It taught me what the technology can do, and how far it still has to go.',
+      'At the Korean National Commission for UNESCO, I saw emerging issues from the policy side. I am now in Paris for a master’s in Technology & Global Affairs at Sciences Po.',
+      'I like taking ideas out of the classroom. I built and released Vigie-O, a browser extension that gives viewers context on political videos. I also co-develop Vigie, a citizen fact-checking platform that won a challenge at the Adopt AI summit hackathon. For GroundTruth, a team venture, I work on user segments and competitor analysis.',
+      'I want to bring these together: understanding a technology, finding who needs it, and working with the institutions that shape its future.',
     ],
     ko: [
-      '연세대학교에서 전기전자공학을 전공하고 정치외교학을 부전공했습니다. 양자정보학회 QIYA에서 브룩헤이븐 국립연구소와의 공동 연구에 참여해 IBM 127큐비트 양자컴퓨터에 양자 근사 최적화 알고리즘(QAOA)을 구현했고, 졸업 프로젝트에서는 심층 강화학습으로 네트워크 자원 할당을 최적화했습니다.',
-      '지금은 파리 시앙스포(PSIA)에서 기술과 국제관계(Technology & Global Affairs) 석사 과정을 밟으며 글로벌 리스크와 유럽학을 집중적으로 공부하고 있습니다. 제 작업을 관통하는 질문은 기술이 권력과 여론을 움직이는 지렛대라는 점입니다. 누가 만들고, 누가 규율하며, 사람들이 생각을 형성하는 방식에 어떤 영향을 미치는가.',
+      '연세대학교에서 전기전자공학을 전공하고 정치외교학을 부전공했습니다. 재학 중 브룩헤이븐 국립연구소와의 공동 연구에 참여해 IBM의 127큐비트 양자컴퓨터에서 양자 최적화 알고리즘을 실행했습니다. 이 기술이 무엇을 할 수 있는지, 그리고 아직 얼마나 더 나아가야 하는지를 배웠습니다.',
+      '유네스코한국위원회에서는 새롭게 떠오르는 의제들을 정책의 관점에서 접했습니다. 지금은 파리 시앙스포에서 기술과 국제관계(Technology & Global Affairs) 석사 과정을 밟고 있습니다.',
+      '저는 아이디어를 강의실 밖으로 꺼내는 일을 좋아합니다. 정치 영상을 보는 사람에게 맥락을 제공하는 브라우저 확장 프로그램 Vigie-O를 직접 만들어 출시했습니다. Adopt AI 서밋 해커톤의 한 챌린지에서 우승한 시민 참여형 팩트체크 플랫폼 Vigie도 공동 개발하고 있습니다. 팀 벤처 GroundTruth에서는 사용자 세분화와 경쟁사 분석을 맡고 있습니다.',
+      '기술을 이해하고, 그 기술이 필요한 사람을 찾고, 기술의 미래를 만들어 가는 기관들과 협력하는 일. 이 모두를 하나로 잇고 싶습니다.',
     ],
     fr: [
-      'J’ai étudié le génie électrique et électronique à l’université Yonsei, avec une mineure en science politique et études internationales. Au sein de QIYA, j’ai participé à un projet de recherche conjoint avec le Brookhaven National Laboratory visant à implémenter l’algorithme QAOA (Quantum Approximate Optimization Algorithm) sur l’ordinateur quantique IBM de 127 qubits ; mon projet de fin d’études utilisait l’apprentissage par renforcement profond pour optimiser l’allocation des ressources réseau.',
-      'Je suis aujourd’hui en master Technology & Global Affairs à Sciences Po (PSIA), à Paris, avec une concentration en Global Risk et études européennes. Le fil conducteur de mon travail : la technologie comme levier de pouvoir et de débat public — qui la construit, qui la gouverne, et ce qu’elle change à la manière dont chacun se forge une opinion.',
+      'J’ai étudié le génie électrique et électronique à l’université Yonsei, avec une mineure en science politique et études internationales. J’y ai participé à un projet de recherche conjoint avec le Brookhaven National Laboratory, en exécutant un algorithme d’optimisation quantique sur l’ordinateur IBM de 127 qubits. J’y ai appris ce que cette technologie sait faire, et le chemin qui lui reste à parcourir.',
+      'À la Commission nationale coréenne pour l’UNESCO, j’ai abordé des enjeux émergents sous l’angle des politiques publiques. Je suis aujourd’hui à Paris, en master Technology & Global Affairs à Sciences Po.',
+      'J’aime faire sortir les idées de la salle de cours. J’ai conçu et publié Vigie-O, une extension de navigateur qui apporte du contexte aux vidéos politiques. Je codéveloppe aussi Vigie, une plateforme citoyenne de vérification des faits, lauréate d’un défi au hackathon du sommet Adopt AI. Pour GroundTruth, un projet entrepreneurial en équipe, je travaille sur les segments d’utilisateurs et l’analyse de la concurrence.',
+      'Je veux réunir tout cela : comprendre une technologie, trouver ceux qui en ont besoin et travailler avec les institutions qui façonnent son avenir.',
     ],
   } satisfies Record<Lang, string[]>,
   languages: {
