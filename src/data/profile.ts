@@ -56,7 +56,6 @@ export type Experience = {
   role: T;
   start: string; // 'YYYY-MM'
   end?: string; // 'YYYY-MM', omit if ongoing
-  partOf?: string; // id of a parent institution
   showOnHome?: boolean;
 };
 
@@ -140,7 +139,6 @@ export const experiences: Experience[] = [
     },
     start: '2025-08',
     end: '2026-08',
-    partOf: 'yonsei',
     showOnHome: true,
   },
   {
@@ -153,7 +151,6 @@ export const experiences: Experience[] = [
       fr: 'Réseau inter-universitaire coréen d’étudiants en quantique',
     },
     start: '2025-09',
-    partOf: 'yonsei',
     showOnHome: true,
   },
   {
@@ -166,7 +163,6 @@ export const experiences: Experience[] = [
       fr: 'Ciné-club, université Yonsei',
     },
     start: '2020-03',
-    partOf: 'yonsei',
     showOnHome: true,
   },
   {
@@ -179,7 +175,6 @@ export const experiences: Experience[] = [
     },
     role: { en: 'Wargame Team Officer', ko: '워게임 팀 임원', fr: 'Responsable de l’équipe wargame' },
     start: '2026-10',
-    partOf: 'sciences-po',
     showOnHome: true,
   },
 ];
