@@ -7,8 +7,8 @@ type T = Record<Lang, string>;
  * ------------------------------------------------------------------ */
 
 export const person = {
-  name: 'Taewan (Wani) Ham',
-  nameShort: 'Wani Ham',
+  name: 'Taewan HAM',
+  nameShort: 'Taewan HAM',
   tagline: {
     en: 'Engineer by training, working on the politics of emerging technology: quantum, information integrity and geoeconomics.',
     ko: '전자공학을 전공했고, 지금은 양자 기술·정보 무결성·지경학 등 신기술을 둘러싼 정치를 다룹니다.',
