@@ -34,7 +34,7 @@ The exact green values are proposed; the neutrals are the site's existing ones.
 - Text on an accent background uses `--bg`, never fixed white. White on the dark-mode green has a contrast of only 2:1.
 - Dark green sits close to the ink colour, so never signal a link or state by colour alone. Add an underline, border or fill.
 - Use neutrals and green throughout, including the project explorer.
-- Support light and dark mode.
+- Support light and dark mode, with a toggle in the header (chosen). The site follows the system setting until the visitor uses it, then remembers their choice. (proposed)
 
 ## Typography
 
@@ -54,6 +54,7 @@ Balanced density (chosen): comfortable to read, with several items visible at on
 - Page width is 68rem, or 84rem for the project explorer.
 - Leave about 4rem between sections and 1rem between cards.
 - Separate things with space and thin lines before reaching for boxes or shadows.
+- The top bar hides unless the mouse is at the top of the window (chosen). It shows for about two seconds on arrival, appears on keyboard focus, and always stays visible on touch screens. (proposed)
 - On phones, use a single column with no horizontal scrolling.
 
 ## Motion
@@ -83,7 +84,7 @@ A network map that focuses on one theme at a time (chosen).
 
 ## Never
 
-- Decorative icons or emoji (chosen). An icon is allowed only when it carries meaning, such as an external-link arrow or a play/pause control.
+- Decorative icons or emoji (chosen). An icon is allowed only when it carries meaning, such as an external-link arrow, a play/pause control or the light/dark toggle.
 - The metro map, or the molecule with constantly orbiting projects (chosen).
 
 ## Before finishing a visual change

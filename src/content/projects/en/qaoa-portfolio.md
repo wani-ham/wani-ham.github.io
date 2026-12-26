@@ -5,7 +5,7 @@ date: 2026-11-01
 status: ongoing
 themes: [quantum]
 methods: [qiskit, quantum-optimization]
-tier: 2
+tier: 1
 links: []
 ---
 

@@ -7,7 +7,7 @@ role: User segments and competitor analysis
 themes: [disinformation, security]
 methods: [osint]
 institutions: [sciences-po]
-tier: 2
+tier: 3
 links: []
 ---
 

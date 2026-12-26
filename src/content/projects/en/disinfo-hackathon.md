@@ -5,7 +5,7 @@ date: 2026-10-15
 status: done
 themes: [disinformation]
 methods: [osint]
-tier: 1
+tier: 2
 links: []
 ---
 

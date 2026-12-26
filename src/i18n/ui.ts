@@ -12,7 +12,9 @@ const ui = {
   en: {
     'nav.home': 'Home',
     'nav.projects': 'Projects',
+    'nav.darkMode': 'Dark mode',
     'home.about': 'About',
+    'home.education': 'Education',
     'home.experience': 'Experience',
     'home.languages': 'Languages',
     'home.outside': 'Outside work',
@@ -40,7 +42,9 @@ const ui = {
   ko: {
     'nav.home': '홈',
     'nav.projects': '프로젝트',
+    'nav.darkMode': '다크 모드',
     'home.about': '소개',
+    'home.education': '학력',
     'home.experience': '경력',
     'home.languages': '언어',
     'home.outside': '그 밖에',
@@ -68,8 +72,10 @@ const ui = {
   fr: {
     'nav.home': 'Accueil',
     'nav.projects': 'Projets',
+    'nav.darkMode': 'Mode sombre',
     'home.about': 'À propos',
-    'home.experience': 'Parcours',
+    'home.education': 'Formation',
+    'home.experience': 'Expérience',
     'home.languages': 'Langues',
     'home.outside': 'En dehors du travail',
     'home.featured': 'Projets choisis',

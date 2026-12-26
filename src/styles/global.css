@@ -1,30 +1,21 @@
 :root {
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --ink: #1b1b1a;
-  --muted: #6b6a66;
-  --line: #e4e1da;
-  --accent: #1f4d3a;
-  --accent-soft: #e3ede7;
-  --inst: #9a958c;
+  --bg: light-dark(#fbfaf7, #141413);
+  --surface: light-dark(#ffffff, #1c1c1b);
+  --ink: light-dark(#1b1b1a, #ecebe7);
+  --muted: light-dark(#6b6a66, #a09e98);
+  --line: light-dark(#e4e1da, #2f2e2b);
+  --accent: light-dark(#1f4d3a, #8fc4a6);
+  --accent-soft: light-dark(#e3ede7, #1d3328);
+  --inst: light-dark(#9a958c, #7d7970);
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif KR', 'AppleMyungjo', serif;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   --measure: 44rem;
   --page: 68rem;
   color-scheme: light dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141413;
-    --surface: #1c1c1b;
-    --ink: #ecebe7;
-    --muted: #a09e98;
-    --line: #2f2e2b;
-    --accent: #8fc4a6;
-    --accent-soft: #1d3328;
-    --inst: #7d7970;
-  }
-}
+/* Follows the system until the visitor uses the toggle in the header; Base.astro sets data-mode. */
+:root[data-mode='light'] { color-scheme: light; }
+:root[data-mode='dark'] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -76,9 +67,28 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
 .site-header nav { display: flex; gap: 1.25rem; }
 .site-header nav a { text-decoration: none; color: var(--muted); }
 .site-header nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
-.lang-switch { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font-size: 0.8rem; }
+.lang-switch { display: flex; flex: none; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font-size: 0.8rem; }
 .lang-switch a { padding: 0.2rem 0.6rem; text-decoration: none; color: var(--muted); }
 .lang-switch a[aria-current='true'] { background: var(--ink); color: var(--bg); }
+
+.mode-toggle { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.mode-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.mode-toggle svg { width: 1rem; height: 1rem; }
+:root[data-mode='dark'] .mode-toggle .moon, :root:not([data-mode='dark']) .mode-toggle .sun { display: none; }
+
+/* With a mouse, the bar hides until the pointer reaches the top edge. Touch screens cannot hover, so it stays put there. */
+@media (hover: hover) and (pointer: fine) {
+  body { padding-top: 2rem; }
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 10; background: var(--bg); transform: translateY(-100%); transition: transform 250ms ease-out 300ms; animation: header-intro 2s ease-in-out; }
+  /* The strip at the top of the window that brings the bar back. */
+  .site-header::after { content: ''; position: absolute; inset: 100% 0 auto; height: 1rem; }
+  .site-header:is(:hover, :has(:focus-visible)) { transform: none; transition-delay: 0s; }
+}
+/* Show the bar briefly on arrival, so visitors know it is there. */
+@keyframes header-intro { from, 85% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition-duration: 0s; animation-timing-function: step-end; }
+}
 
 .site-footer { border-top: 1px solid var(--line); margin-top: 4rem; }
 .footer-inner { justify-content: space-between; align-items: flex-end; padding-block: 2rem; }
@@ -128,7 +138,8 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
 .timeline { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
 .timeline li { position: relative; padding: 0 0 1.25rem 1.25rem; display: grid; gap: 0.15rem; }
 .timeline li::before { content: ''; position: absolute; left: -4.5px; top: 0.5em; width: 8px; height: 8px; border-radius: 2px; background: var(--inst); }
-.timeline li:first-child::before { background: var(--accent); }
+.timeline + .section-label { margin-top: 1.5rem; }
+.timeline li.current::before { background: var(--accent); }
 .when { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .what { font-size: 0.95rem; line-height: 1.45; }
 .assoc { list-style: none; margin: 0.5rem 0 0; padding: 0; font-size: 0.9rem; color: var(--muted); }
@@ -205,7 +216,8 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
 .links ul { padding-left: 1.1rem; }
 
 @media (max-width: 560px) {
-  .header-inner { gap: 0.9rem; padding-inline: 1rem; }
+  .header-inner { gap: 0.6rem 0.9rem; padding-inline: 1rem; flex-wrap: wrap; }
+  .site-header nav { order: 1; flex-basis: 100%; }
   .wordmark { white-space: nowrap; font-size: 1rem; }
   .site-header nav { gap: 0.8rem; font-size: 0.95rem; }
   .lang-switch a { padding: 0.2rem 0.45rem; }

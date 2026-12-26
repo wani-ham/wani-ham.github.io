@@ -21,7 +21,10 @@ const fmt = (s: string) =>
 const exp = experiences
   .filter((e) => e.showOnHome !== false)
   .sort((a, b) => b.start.localeCompare(a.start));
-const main = exp.filter((e) => e.kind !== 'association');
+const timelines = [
+  { label: t('home.education'), items: exp.filter((e) => e.kind === 'education') },
+  { label: t('home.experience'), items: exp.filter((e) => e.kind === 'work') },
+];
 const assoc = exp.filter((e) => e.kind === 'association');
 ---
 <Base lang={lang} path="/">
@@ -48,15 +51,19 @@ const assoc = exp.filter((e) => e.kind === 'association');
       </dl>
     </div>
     <div>
-      <h2 class="section-label">{t('home.experience')}</h2>
-      <ol class="timeline">
-        {main.map((e) => (
-          <li>
-            <span class="when">{fmt(e.start)} – {e.end ? fmt(e.end) : t('date.present')}</span>
-            <span class="what"><strong>{e.org[lang]}</strong><br />{e.role[lang]}</span>
-          </li>
-        ))}
-      </ol>
+      {timelines.map(({ label, items }) => (
+        <>
+          <h2 class="section-label">{label}</h2>
+          <ol class="timeline">
+            {items.map((e) => (
+              <li class:list={{ current: !e.end }}>
+                <span class="when">{fmt(e.start)} – {e.end ? fmt(e.end) : t('date.present')}</span>
+                <span class="what"><strong>{e.org[lang]}</strong><br />{e.role[lang]}</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      ))}
       {assoc.length > 0 && (
         <ul class="assoc">
           {assoc.map((e) => (
