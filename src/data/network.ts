@@ -19,7 +19,7 @@ export type NetworkNode = {
 };
 
 export const me = {
-  label: { en: 'Taewan', ko: '태완', fr: 'Taewan' } satisfies T,
+  label: { en: 'Me', ko: '나', fr: 'Moi' } satisfies T,
 };
 
 export const nodes: NetworkNode[] = [

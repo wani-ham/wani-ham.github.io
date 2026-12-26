@@ -75,7 +75,7 @@ One page that visitors scroll through, with scroll-driven effects (chosen).
 1. **Name and introduction (chosen).** The name fills the first screen, then shrinks while the introduction darkens word by word. (proposed)
 2. **About, education and experience (chosen).** A green line draws down each timeline. (proposed)
 3. **Selected projects (chosen).** Tier 1 projects as large cards that stack over each other (proposed), then a button to the projects page (chosen).
-4. **Network of Taewan (chosen).** Taewan in the centre, linked to places, interests, skills and hobbies, drawn as scattered interactive 3D dust. Clicking a cluster zooms into it and shows what it connects to (chosen).
+4. **Network of Taewan (chosen).** Taewan in the centre, labelled Me / 나 / Moi (chosen) because the site speaks in the first person, linked to places, interests, skills and hobbies, drawn as scattered interactive 3D dust. Clicking a cluster zooms into it and shows what it connects to (chosen).
    - Yonsei and Sciences Po sit under Education; photography, cinema, swimming and clarinet sit under Hobbies (chosen).
    - A project's cluster size follows its tier (chosen): more grains, a wider cloud and a larger name for tier 1, the least for tier 3. Other nodes use the middle size. (proposed)
    - Nodes are scattered unevenly, never evenly spaced; two nodes never form a straight line through the centre (chosen). Each cluster keeps its own shape between visits. (proposed)
