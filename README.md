@@ -37,11 +37,11 @@ date: 2026-10-01          # used for ordering
 end: 2026-12-01           # optional
 status: done              # done | ongoing | planned
 role: …                   # optional
-themes: [info-integrity]  # keys from src/data/profile.ts
+themes: [disinformation]  # keys from src/data/profile.ts
 methods: [osint]
 institutions: [sciences-po]
 ledTo: [another-slug]     # optional, lists the two as related projects
-featured: true            # the first three featured projects appear on Home
+tier: 1                   # 1 = largest, also shown on Home; 2 = medium; 3 = small (default)
 links:
   - { label: GitHub, url: https://github.com/… }
 ```

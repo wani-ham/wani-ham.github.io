@@ -21,7 +21,7 @@ const projects = defineCollection({
     methods: z.array(z.string()).optional(),
     institutions: z.array(z.string()).optional(),
     ledTo: z.array(z.string()).optional(),
-    featured: z.boolean().optional(),
+    tier: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(), // 1 = most important
     links: z.array(z.object({ label: z.string(), url: z.string() })).optional(),
   }),
 });

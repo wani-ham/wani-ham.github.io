@@ -3,9 +3,9 @@ title: An owl for political YouTube
 summary: A Chrome extension whose owl gives a calm "forecast" of the misinformation terrain around a political video's topic. A critical-thinking companion, not a fact-checker.
 date: 2026-11-15
 status: ongoing
-themes: [info-integrity]
+themes: [disinformation]
 methods: [browser-extension]
-featured: true
+tier: 1
 links: []
 ---
 

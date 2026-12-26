@@ -3,9 +3,9 @@ title: Citizen flagging of suspect short videos
 summary: Winning team entry at a hackathon on disinformation and democratic sovereignty, a citizen-led platform for flagging suspect short videos.
 date: 2026-10-15
 status: done
-themes: [info-integrity]
+themes: [disinformation]
 methods: [osint]
-featured: true
+tier: 1
 links: []
 ---
 

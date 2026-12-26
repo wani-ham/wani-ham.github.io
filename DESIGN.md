@@ -44,6 +44,7 @@ Serif headlines with sans-serif body text (chosen).
 - **Sans** (`--sans`): body text, navigation, labels, dates, buttons. Body is 17px with a line height of 1.6.
 - Section labels are small uppercase sans in `--muted`.
 - Keep long text within `--measure` (44rem).
+- Korean pages use Nanum (chosen): Nanum Myeongjo in the serif role and Nanum Gothic in the sans role. The files are served from the site itself and load on Korean pages only.
 - Every font choice must work in English, Korean and French. Korean uses `word-break: keep-all`. Check headlines in all three, because lengths differ.
 
 ## Layout
@@ -73,6 +74,7 @@ A network map that focuses on one theme at a time (chosen).
 - The other themes wait at the edge as outlined circles. Clicking one zooms it into the middle (chosen).
 - Only projects in focus show their titles. The rest are small dots on the edge of their theme.
 - Solid lines tie projects to the theme in focus. Dashed lines show which other themes they share.
+- Projects come in three tiers (chosen). A higher tier has a larger dot and title on the map, and a larger card placed first in the grid. Tier 1 projects also appear on Home. The number of tiers and their sizes are proposed.
 - Titles stay legible, and never overlap each other or a theme.
 - The map moves only when someone clicks. (proposed)
 - Hovering over a project shows its summary above the map; clicking opens its page.

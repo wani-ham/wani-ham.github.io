@@ -6,6 +6,6 @@ status: done
 themes: [ai]
 methods: [deep-rl]
 institutions: [yonsei]
-featured: false
+tier: 3
 links: []
 ---

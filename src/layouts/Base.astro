@@ -1,5 +1,9 @@
 ---
 import '../styles/global.css';
+import gothic400 from '@fontsource/nanum-gothic/400.css?url';
+import gothic700 from '@fontsource/nanum-gothic/700.css?url';
+import myeongjo400 from '@fontsource/nanum-myeongjo/400.css?url';
+import myeongjo700 from '@fontsource/nanum-myeongjo/700.css?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { assetHref, languages, localizedHref, type Lang } from '../i18n/ui';
@@ -13,7 +17,7 @@ interface Props {
   wide?: boolean;
 }
 const { lang, path, title, description, wide = false } = Astro.props;
-const fullTitle = title ? `${title} · ${person.nameShort}` : person.name;
+const fullTitle = title ? `${title} · ${person.name[lang]}` : person.name[lang];
 const desc = description ?? person.tagline[lang];
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 ---
@@ -25,6 +29,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <link rel="icon" href={assetHref('/favicon.svg')} type="image/svg+xml" />
+    {lang === 'ko' && [gothic400, gothic700, myeongjo400, myeongjo700].map((href) => <link rel="stylesheet" href={href} />)}
     {(Object.keys(languages) as Lang[]).map((l) => (
       <link rel="alternate" hreflang={l} href={site + localizedHref(path, l)} />
     ))}

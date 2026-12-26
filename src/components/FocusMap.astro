@@ -16,12 +16,12 @@ const caption = (key: string, n: number) =>
 <div class="focus-map" id="focus-map">
   <svg aria-hidden="true"></svg>
   {used.map(({ key, count }) => (
-    <button type="button" class="fm-theme" data-theme={key} data-count={count} data-caption={caption(key, count)} aria-pressed="false">
+    <button type="button" class:list={['fm-theme', { long: themes[key][lang].length > 24 }]} data-theme={key} data-count={count} data-caption={caption(key, count)} aria-pressed="false">
       <span>{themes[key][lang]}</span>
     </button>
   ))}
   {projects.map((p) => (
-    <a class="fm-project" href={localizedHref(`/projects/${p.slug}/`, lang)} data-themes={p.themes.join(' ')} data-summary={p.summary}>
+    <a class="fm-project" href={localizedHref(`/projects/${p.slug}/`, lang)} data-tier={p.tier} data-themes={p.themes.join(' ')} data-summary={p.summary}>
       <i aria-hidden="true"></i><span lang={p.lang}>{p.title}</span>
     </a>
   ))}

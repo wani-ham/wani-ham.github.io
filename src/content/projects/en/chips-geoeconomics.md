@@ -6,7 +6,7 @@ status: done
 themes: [geoeconomics]
 methods: [policy-analysis]
 institutions: [sciences-po]
-featured: false
+tier: 3
 links: []
 ---
 

@@ -6,7 +6,14 @@ type Box = { l: number; t: number; r: number; b: number };
 
 const ZOOM_MS = 700;
 const FOCUS_R = 74; // matches the size of .fm-theme in global.css
-const LABEL_GAP = 11; // from the project dot to its title
+const LABEL_GAP = 4; // from the edge of the project dot to its title
+const DOT_R = 18; // matches the size of .fm-project i in global.css
+// Dot radius by project tier: in focus, in focus on phones, and at the edge of another theme.
+const TIER_R: Record<string, { focus: number; narrow: number; edge: number }> = {
+  1: { focus: 18, narrow: 14, edge: 8 },
+  2: { focus: 11, narrow: 9, edge: 6 },
+  3: { focus: 6, narrow: 5, edge: 4 },
+};
 
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -39,11 +46,13 @@ export function initFocusMap() {
   }));
   const projects = [...root.querySelectorAll<HTMLAnchorElement>('.fm-project')].map((el) => ({
     el,
+    dot: el.querySelector('i')!,
     label: el.querySelector('span')!,
+    size: TIER_R[el.dataset.tier!],
     themes: el.dataset.themes!.split(' '),
     w: 0,
     h: 0,
-    ...node({ x: 0, y: 0, labelY: 0, show: 0 }),
+    ...node({ x: 0, y: 0, r: 0, labelY: 0, show: 0 }),
   }));
   type Project = (typeof projects)[number];
 
@@ -59,14 +68,17 @@ export function initFocusMap() {
   let focus = themes.reduce((a, b) => (+b.el.dataset.count! > +a.el.dataset.count! ? b : a));
   let frame = 0;
 
+  const radius = (p: Project) => (root.clientWidth < 640 ? p.size.narrow : p.size.focus);
+
   /** Where the project's dot and title sit when its dot is at `at`. Titles point away from the middle. */
   function box(p: Project, at: Point, middle: number): Box {
+    const r = radius(p);
     const up = at.y < middle;
     return {
-      l: at.x - Math.max(p.w / 2, 7),
-      r: at.x + Math.max(p.w / 2, 7),
-      t: up ? at.y - LABEL_GAP - p.h : at.y - 7,
-      b: up ? at.y + 7 : at.y + LABEL_GAP + p.h,
+      l: at.x - Math.max(p.w / 2, r),
+      r: at.x + Math.max(p.w / 2, r),
+      t: up ? at.y - r - LABEL_GAP - p.h : at.y - r,
+      b: up ? at.y + r : at.y + r + LABEL_GAP + p.h,
     };
   }
 
@@ -75,7 +87,7 @@ export function initFocusMap() {
     const H = root.clientHeight;
     const c = { x: W / 2, y: H / 2 };
     const narrow = W < 640;
-    const outerR = narrow ? 45 : 52;
+    const outerR = narrow ? 50 : 58;
     const focusR = narrow ? 58 : FOCUS_R;
     const edge = outerR + 18;
 
@@ -103,7 +115,7 @@ export function initFocusMap() {
       const away = Math.atan2(t.to.y - c.y, t.to.x - c.x);
       mine.forEach((p, i) => {
         const angle = away + (i - (mine.length - 1) / 2) * 0.3;
-        p.to = { x: t.to.x + (outerR + 9) * Math.cos(angle), y: t.to.y + (outerR + 9) * Math.sin(angle), labelY: 0, show: 0 };
+        p.to = { x: t.to.x + (outerR + 9) * Math.cos(angle), y: t.to.y + (outerR + 9) * Math.sin(angle), r: p.size.edge, labelY: 0, show: 0 };
       });
     }
 
@@ -168,7 +180,8 @@ export function initFocusMap() {
     }
     for (const p of mine) {
       const s = at.get(p)!;
-      p.to = { ...s, labelY: (s.y < c.y ? -1 : 1) * (LABEL_GAP + p.h / 2), show: 1 };
+      const r = radius(p);
+      p.to = { ...s, r, labelY: (s.y < c.y ? -1 : 1) * (r + LABEL_GAP + p.h / 2), show: 1 };
     }
   }
 
@@ -176,8 +189,9 @@ export function initFocusMap() {
     for (const { el, now } of themes) {
       el.style.transform = `translate(${now.x - FOCUS_R}px, ${now.y - FOCUS_R}px) scale(${now.r / FOCUS_R})`;
     }
-    for (const { el, label, now } of projects) {
+    for (const { el, dot, label, now } of projects) {
       el.style.transform = `translate(${now.x}px, ${now.y}px)`;
+      dot.style.transform = `scale(${now.r / DOT_R})`;
       label.style.transform = `translate(-50%, -50%) translateY(${now.labelY}px)`;
       label.style.opacity = String(now.show);
     }
@@ -253,4 +267,10 @@ export function initFocusMap() {
     measure();
     setFocus(focus, false);
   }).observe(root);
+  // Web fonts (Korean pages) can arrive after the first layout and change the size of the titles.
+  document.fonts.addEventListener('loadingdone', () => {
+    if (!root.clientWidth) return;
+    measure();
+    setFocus(focus, false);
+  });
 }

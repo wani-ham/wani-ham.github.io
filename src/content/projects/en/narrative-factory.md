@@ -3,9 +3,9 @@ title: Narrative Factory
 summary: An educational game in which the player runs a foreign information manipulation campaign, to learn from the inside how disinformation spreads.
 date: 2026-12-15
 status: ongoing
-themes: [info-integrity, security]
+themes: [disinformation, security]
 methods: [game-design]
-featured: false
+tier: 2
 links: []
 ---
 

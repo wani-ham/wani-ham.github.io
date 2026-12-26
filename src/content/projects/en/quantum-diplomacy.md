@@ -5,6 +5,6 @@ date: 2026-11-01
 status: planned
 themes: [quantum, security, east-asia]
 methods: [policy-analysis]
-featured: false
+tier: 3
 links: []
 ---

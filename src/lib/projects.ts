@@ -16,7 +16,7 @@ export type Project = {
   methods: string[];
   institutions: string[];
   ledTo: string[];
-  featured: boolean;
+  tier: 1 | 2 | 3; // 1 = most important
   links: { label: string; url: string }[];
   entry: CollectionEntry<'projects'>; // entry whose body is rendered
 };
@@ -76,7 +76,7 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
       methods: methodsList,
       institutions: instList,
       ledTo: d.ledTo ?? [],
-      featured: d.featured ?? false,
+      tier: d.tier ?? 3,
       links: tr?.data.links ?? d.links ?? [],
       entry: tr ?? en,
     });
@@ -86,7 +86,7 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
       if (!base.has(s)) throw new Error(`Project "${p.slug}": ledTo points to unknown project "${s}".`);
     }
   }
-  projects.sort((a, b) => b.date.getTime() - a.date.getTime());
+  projects.sort((a, b) => a.tier - b.tier || b.date.getTime() - a.date.getTime());
   cache.set(lang, projects);
   return projects;
 }

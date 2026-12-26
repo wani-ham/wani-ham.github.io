@@ -8,7 +8,7 @@ themes: [quantum]
 methods: [qiskit, quantum-optimization]
 institutions: [qiya, yonsei]
 ledTo: [qaoa-portfolio, quantum-diplomacy]
-featured: true
+tier: 1
 links: []
 ---
 

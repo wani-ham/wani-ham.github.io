@@ -6,6 +6,6 @@ status: ongoing
 themes: [security]
 methods: [wargaming]
 institutions: [cyber-assoc]
-featured: false
+tier: 3
 links: []
 ---

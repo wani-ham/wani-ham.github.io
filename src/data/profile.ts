@@ -7,8 +7,7 @@ type T = Record<Lang, string>;
  * ------------------------------------------------------------------ */
 
 export const person = {
-  name: 'Taewan HAM',
-  nameShort: 'Taewan HAM',
+  name: { en: 'Taewan HAM', ko: '함태완', fr: 'Taewan HAM' } satisfies T,
   tagline: {
     en: 'Engineer by training, working on the politics of emerging technology: quantum, information integrity and geoeconomics.',
     ko: '전자공학을 전공했고, 지금은 양자 기술·정보 무결성·지경학 등 신기술을 둘러싼 정치를 다룹니다.',
@@ -185,11 +184,14 @@ export const experiences: Experience[] = [
 /* Themes: circles on the map. Methods: tags on project pages. ------ */
 export const themes: Record<string, T> = {
   quantum: { en: 'Quantum technology', ko: '양자 기술', fr: 'Technologies quantiques' },
-  'info-integrity': { en: 'Information integrity', ko: '정보 무결성', fr: 'Intégrité de l’information' },
+  disinformation: {
+    en: 'Disinformation and Democratic Sovereignty',
+    ko: '허위정보와 민주적 주권',
+    fr: 'Désinformation et souveraineté démocratique',
+  },
   geoeconomics: { en: 'Geoeconomics', ko: '지경학', fr: 'Géoéconomie' },
   security: { en: 'Security & conflict', ko: '안보와 분쟁', fr: 'Sécurité et conflits' },
   'east-asia': { en: 'East Asia', ko: '동아시아', fr: 'Asie de l’Est' },
-  'ai-environment': { en: 'AI & environment', ko: 'AI와 환경', fr: 'IA et environnement' },
   ai: { en: 'AI', ko: '인공지능', fr: 'Intelligence artificielle' },
 };
 

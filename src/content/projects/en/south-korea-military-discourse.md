@@ -5,7 +5,7 @@ date: 2026-03-01
 status: ongoing
 themes: [security, east-asia]
 methods: [topic-modeling, discourse-analysis]
-featured: false
+tier: 2
 links: []
 ---
 

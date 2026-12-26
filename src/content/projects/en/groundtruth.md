@@ -4,10 +4,10 @@ summary: Team venture on OSINT-based narrative analysis for contested energy and
 date: 2026-10-01
 status: ongoing
 role: User segments and competitor analysis
-themes: [info-integrity, security]
+themes: [disinformation, security]
 methods: [osint]
 institutions: [sciences-po]
-featured: false
+tier: 2
 links: []
 ---
 

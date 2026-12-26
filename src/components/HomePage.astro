@@ -11,7 +11,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const projects = await getProjects(lang);
-const featured = projects.filter((p) => p.featured).slice(0, 3);
+const featured = projects.filter((p) => p.tier === 1);
 const hasCV = fs.existsSync(path.join(process.cwd(), 'public', 'cv.pdf'));
 
 const fmt = (s: string) =>
@@ -26,7 +26,7 @@ const assoc = exp.filter((e) => e.kind === 'association');
 ---
 <Base lang={lang} path="/">
   <section class="hero">
-    <h1>{person.name}</h1>
+    <h1>{person.name[lang]}</h1>
     <p class="tagline">{person.tagline[lang]}</p>
     <div class="hero-actions">
       {hasCV && <a class="button" href={assetHref('/cv.pdf')} download>{t('home.cv')}</a>}

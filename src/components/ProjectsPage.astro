@@ -35,9 +35,11 @@ const usedThemes = Object.keys(themes).filter((k) => projects.some((p) => p.them
         <button type="button" class="chip" data-filter={k} aria-pressed="false">{themes[k][lang]}</button>
       ))}
     </div>
-    <div class="card-grid">
-      {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
-    </div>
+    {[1, 2, 3].map((tier) => (
+      <div class={`card-grid tier-${tier}`}>
+        {projects.filter((p) => p.tier === tier).map((p) => <ProjectCard project={p} lang={lang} />)}
+      </div>
+    ))}
   </section>
 
 </Base>

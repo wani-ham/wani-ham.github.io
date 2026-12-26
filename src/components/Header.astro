@@ -9,7 +9,7 @@ const section = path.startsWith('/projects') ? 'projects' : 'home';
 ---
 <header class="site-header">
   <div class="header-inner">
-    <a class="wordmark" href={localizedHref('/', lang)}>{person.nameShort}</a>
+    <a class="wordmark" href={localizedHref('/', lang)}>{person.name[lang]}</a>
     <nav aria-label="Main">
       <a href={localizedHref('/', lang)} aria-current={section === 'home' ? 'page' : undefined}>{t('nav.home')}</a>
       <a href={localizedHref('/projects/', lang)} aria-current={section === 'projects' ? 'page' : undefined}>{t('nav.projects')}</a>
