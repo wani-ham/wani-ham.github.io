@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
+import Network from './Network.astro';
 import ProjectCard from './ProjectCard.astro';
 import NativeNames from '../assets/native-names.svg';
 import { experiences, person } from '../data/profile';
@@ -27,21 +28,29 @@ const timelines = [
   { label: t('home.experience'), items: exp.filter((e) => e.kind === 'work') },
 ];
 const assoc = exp.filter((e) => e.kind === 'association');
+const words = person.tagline[lang].split(' ');
 ---
 <Base lang={lang} path="/">
-  <section class="hero">
-    <div class="name">
-      <h1>{person.name[lang]}</h1>
-      <p class="native-names" role="img" aria-label={`${person.nameHangul} ${person.nameHanja}`}><NativeNames aria-hidden="true" /></p>
-    </div>
-    <p class="tagline">{person.tagline[lang]}</p>
-    <div class="hero-actions">
+  <script is:inline>
+    // Turns on the scroll effects before the first paint. Without it, every section is a plain, complete page.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('scrolly');
+  </script>
+
+  <section class="hero" data-scroll="stage">
+    <div class="hero-pin">
+      <div class="name">
+        <h1>{person.name[lang]}</h1>
+        <p class="native-names" role="img" aria-label={`${person.nameHangul} ${person.nameHanja}`}><NativeNames aria-hidden="true" /></p>
+      </div>
+      <p class="tagline" style={`--n: ${words.length}`}>
+        {words.map((w, i) => <><span style={`--i: ${i}`}>{w}</span>{' '}</>)}
+      </p>
       {hasCV && <a class="button" href={assetHref('/cv.pdf')} download>{t('home.cv')}</a>}
-      <a class="button ghost" href={localizedHref('/projects/', lang)}>{t('home.seeAll')} →</a>
+      <a class="scroll-cue" href="#about">{t('home.about')} ↓</a>
     </div>
   </section>
 
-  <section class="two-col">
+  <section class="two-col" id="about">
     <div>
       <h2 class="section-label">{t('home.about')}</h2>
       <div class="prose">
@@ -53,12 +62,13 @@ const assoc = exp.filter((e) => e.kind === 'association');
         <dt>{t('home.outside')}</dt>
         <dd>{person.outside[lang]}</dd>
       </dl>
+      {person.contact.linkedin && <a class="button ghost about-link" href={person.contact.linkedin}>{t('home.linkedin')} ↗</a>}
     </div>
     <div>
       {timelines.map(({ label, items }) => (
         <>
           <h2 class="section-label">{label}</h2>
-          <ol class="timeline">
+          <ol class="timeline" data-scroll="line">
             {items.map((e) => (
               <li class:list={{ current: !e.end }}>
                 <span class="when">{fmt(e.start)} – {e.end ? fmt(e.end) : t('date.present')}</span>
@@ -78,15 +88,17 @@ const assoc = exp.filter((e) => e.kind === 'association');
     </div>
   </section>
 
-  <section>
-    <div class="section-head">
-      <h2 class="section-label">{t('home.featured')}</h2>
-      <a href={localizedHref('/projects/', lang)}>{t('home.seeAll')} →</a>
-    </div>
-    <div class="card-grid">
-      {featured.map((p) => <ProjectCard project={p} lang={lang} />)}
-    </div>
+  <section id="projects">
+    <h2 class="section-label">{t('home.featured')}</h2>
+    <ol class="stack">
+      {featured.map((p, i) => (
+        <li data-scroll="card" style={`--i: ${i}`}><ProjectCard project={p} lang={lang} /></li>
+      ))}
+    </ol>
+    <a class="button" href={localizedHref('/projects/', lang)}>{t('home.seeAll')} →</a>
   </section>
+
+  <Network lang={lang} />
 </Base>
 
 <script is:inline>
@@ -99,4 +111,35 @@ const assoc = exp.filter((e) => e.kind === 'association');
       }
     } catch (e) {}
   })();
+</script>
+
+<script>
+  // Sets --p (0 to 1) on each [data-scroll] element as it moves through the window. global.css does the rest.
+  if (document.documentElement.classList.contains('scrolly')) {
+    const items = [...document.querySelectorAll<HTMLElement>('[data-scroll]')];
+    const progress: Record<string, (el: HTMLElement) => number> = {
+      // The first screen: from the top of the page until it lets go.
+      stage: (el) => scrollY / (el.offsetHeight - innerHeight),
+      // Timelines: how far a line at 70% of the window has travelled down the list.
+      line: (el) => (innerHeight * 0.7 - el.getBoundingClientRect().top) / el.offsetHeight,
+      // Stacked cards: how much of this card the next one covers.
+      card: (el) => {
+        const next = el.nextElementSibling;
+        return next ? 1 - (next.getBoundingClientRect().top - el.getBoundingClientRect().top) / el.offsetHeight : 0;
+      },
+    };
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const values = items.map((el) => Math.min(1, Math.max(0, progress[el.dataset.scroll!](el))));
+      items.forEach((el, i) => el.style.setProperty('--p', values[i].toFixed(3)));
+    };
+    const queue = () => {
+      if (!queued) requestAnimationFrame(update);
+      queued = true;
+    };
+    addEventListener('scroll', queue, { passive: true });
+    new ResizeObserver(queue).observe(document.body);
+    update();
+  }
 </script>

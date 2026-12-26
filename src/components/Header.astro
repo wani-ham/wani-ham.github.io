@@ -40,17 +40,15 @@ const section = path.startsWith('/projects') ? 'projects' : 'home';
     });
   });
 
-  // Light/dark toggle. Choosing the system's own mode goes back to following the system.
+  // Light/dark toggle. Light is the default; the choice is remembered.
   const root = document.documentElement;
   const toggle = document.querySelector<HTMLButtonElement>('.mode-toggle')!;
   const showMode = () => toggle.setAttribute('aria-pressed', String(root.dataset.mode === 'dark'));
   toggle.addEventListener('click', () => {
     const mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
-    const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     root.dataset.mode = mode;
     try {
-      if (mode === system) localStorage.removeItem('mode');
-      else localStorage.setItem('mode', mode);
+      localStorage.setItem('mode', mode);
     } catch {}
   });
   new MutationObserver(showMode).observe(root, { attributeFilter: ['data-mode'] });

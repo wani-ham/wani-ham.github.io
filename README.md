@@ -16,15 +16,17 @@ npm run build      # outputs to dist/
 | --- | --- |
 | Name, tagline, About text, contact links | `src/data/profile.ts` (`person`) |
 | Experience (Home timeline, institutions on project pages) | `src/data/profile.ts` (`experiences`) |
-| Themes (circles on the map) and methods (tags on project pages) | `src/data/profile.ts` (`themes`, `methods`) |
+| Themes (tags and filters) and methods (tags on project pages) | `src/data/profile.ts` (`themes`, `methods`) |
 | Projects | `src/content/projects/en/<slug>.md` |
 | Project translations | `src/content/projects/ko/<slug>.md`, `src/content/projects/fr/<slug>.md` |
 | Interface words (buttons, labels) | `src/i18n/ui.ts` |
 | Colours and layout | `src/styles/global.css` |
-| Map behaviour and animation | `src/scripts/focus.ts` |
+| Main page sections and scroll effects | `src/components/HomePage.astro` |
+| Dust network: nodes, notes, links and short project names (projects join by themselves) | `src/data/network.ts` |
+| How the dust looks and moves | `src/scripts/dust.ts` |
 | CV | put your PDF at `public/cv.pdf`; the download button appears by itself |
 
-Home, the grid and the map are all generated from these files, so a new project only needs one new Markdown file.
+Home and the projects page are generated from these files, so a new project only needs one new Markdown file.
 
 ### Adding a project
 
@@ -32,7 +34,7 @@ Copy any file in `src/content/projects/en/`, rename it (the file name becomes th
 
 ```yaml
 title: …
-summary: One or two sentences, shown on cards and above the map.
+summary: One or two sentences, shown on cards.
 date: 2026-10-01          # used for ordering
 end: 2026-12-01           # optional
 status: done              # done | ongoing | planned
@@ -46,7 +48,7 @@ links:
   - { label: GitHub, url: https://github.com/… }
 ```
 
-A project with no text below its header appears on the map and in the grid with its summary, but has no page of its own. The page appears as soon as you add text.
+A project with no text below its header appears on the projects page with its summary, but has no page of its own. The page appears as soon as you add text.
 
 A misspelt theme, method or institution key stops the build with a message saying which one.
 

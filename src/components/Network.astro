@@ -1,0 +1,82 @@
+---
+import { links, me, nodes, projectLabels } from '../data/network';
+import { experiences, person } from '../data/profile';
+import { getProjects } from '../lib/projects';
+import { localizedHref, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+
+type Item = { id: string; label: string; title: string; note: string; main: boolean; tier?: number; href?: string; textLang?: Lang };
+const items: Item[] = [
+  { id: 'me', label: me.label[lang], title: person.name[lang], note: t('network.hint'), main: false },
+  ...nodes.map((n) => {
+    const e = n.main ? undefined : experiences.find((x) => x.id === n.id);
+    const note = n.note?.[lang] ?? e?.role[lang];
+    if (!note) throw new Error(`Network node "${n.id}" needs a note in src/data/network.ts.`);
+    return { id: n.id, label: n.label[lang], title: e?.org[lang] ?? n.label[lang], note, main: !!n.main };
+  }),
+  ...projects.map((p) => ({
+    id: p.slug,
+    label: projectLabels[p.slug]?.[lang] ?? p.title,
+    title: p.title,
+    note: p.summary,
+    main: false,
+    tier: p.tier,
+    href: p.hasPage ? localizedHref(`/projects/${p.slug}/`, lang) : undefined,
+    textLang: p.lang,
+  })),
+];
+
+const index = new Map(items.map((x, i) => [x.id, i]));
+const at = (id: string) => {
+  const i = index.get(id);
+  if (i === undefined) throw new Error(`Network link points to unknown node "${id}". Check src/data/network.ts.`);
+  return i;
+};
+const near = items.map(() => new Set<number>());
+const join = (a: number, b: number) => { near[a].add(b); near[b].add(a); };
+nodes.filter((n) => n.main).forEach((n) => join(0, at(n.id)));
+links.forEach(([a, b]) => join(at(a), at(b)));
+for (const p of projects) {
+  const keys = [...p.themes, ...p.methods, ...p.institutions];
+  nodes.filter((n) => n.match?.some((k) => keys.includes(k))).forEach((n) => join(at(p.slug), at(n.id)));
+}
+const graph = items.map((x, i) => ({ label: x.label, main: x.main, tier: x.tier, near: [...near[i]] }));
+---
+<section class="network" id="network" aria-labelledby="network-title" data-graph={JSON.stringify(graph)}>
+  <h2 class="section-label" id="network-title">{t('network.title')}</h2>
+  <div class="dust">
+    <canvas aria-hidden="true"></canvas>
+    <div class="dust-labels"></div>
+    <button type="button" class="chip dust-back" hidden>← {me.label[lang]}</button>
+  </div>
+  <!-- Without JavaScript this is a plain list. With it, only the open node shows. -->
+  <div class="dust-notes" aria-live="polite">
+    {items.map((x, i) => (
+      <article>
+        <h3 lang={x.textLang}>{x.title}</h3>
+        <p lang={x.textLang}>{x.note}</p>
+        {x.href && <a href={x.href}>{t('network.open')} →</a>}
+        <p class="dust-near">{[...near[i]].map((j) => items[j].label).join(' · ')}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  // The dust loads only when a visitor scrolls near it.
+  const section = document.querySelector<HTMLElement>('.network');
+  if (section) {
+    section.classList.add('live');
+    section.querySelector('article')!.classList.add('open');
+    const io = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      (await import('../scripts/dust')).start(section);
+    }, { rootMargin: '600px' });
+    io.observe(section);
+  }
+</script>

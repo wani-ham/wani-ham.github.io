@@ -11,9 +11,9 @@ A warm paper page with dark green ink accents that reads easily, moves gently, a
 ## Principles
 
 1. **Playful and interactive (chosen).** Visitors should want to explore, not only read.
-2. **One signature piece (chosen).** Put the playfulness into a single memorable interactive element. The project explorer is that piece (proposed); everything around it supports it.
-3. **Connections are the story (chosen).** The project view exists to show how projects, themes and institutions relate.
-4. **Clear before clever (chosen).** Earlier project views failed here: the full network map showed everything at once and was hard to read, the metro map was rejected, and the animated molecule was too complicated.
+2. **One signature piece (chosen).** Put the playfulness into a single memorable interactive element. The dust network on the main page is that piece (chosen); everything around it supports it.
+3. **Connections are the story (chosen).** The network exists to show how places, interests, skills and work relate.
+4. **Clear before clever (chosen).** Earlier project views failed here: the full network map showed everything at once and was hard to read, the metro map was rejected, the animated molecule was too complicated, and the focus map looked poorly designed.
 
 ## Colour
 
@@ -33,8 +33,8 @@ The exact green values are proposed; the neutrals are the site's existing ones.
 
 - Text on an accent background uses `--bg`, never fixed white. White on the dark-mode green has a contrast of only 2:1.
 - Dark green sits close to the ink colour, so never signal a link or state by colour alone. Add an underline, border or fill.
-- Use neutrals and green throughout, including the project explorer.
-- Support light and dark mode, with a toggle in the header (chosen). The site follows the system setting until the visitor uses it, then remembers their choice. (proposed)
+- Use neutrals and green throughout, including the network.
+- Support light and dark mode, with a toggle in the header (chosen). The site opens in light mode whatever the system setting, and remembers the visitor's choice once they use the toggle. (chosen)
 
 ## Typography
 
@@ -52,7 +52,7 @@ Serif headlines with sans-serif body text (chosen).
 
 Balanced density (chosen): comfortable to read, with several items visible at once.
 
-- Page width is 68rem, or 84rem for the project explorer.
+- Page width is 68rem, or 84rem for the projects page.
 - Leave about 4rem between sections and 1rem between cards.
 - Separate things with space and thin lines before reaching for boxes or shadows.
 - The top bar hides unless the mouse is at the top of the window (chosen). It shows for about two seconds on arrival, appears on keyboard focus, and always stays visible on touch screens. (proposed)
@@ -68,26 +68,35 @@ Scroll reveals and smooth page transitions are welcome (chosen).
 - Content must be visible without JavaScript, and motion must never delay reading.
 - Under `prefers-reduced-motion`, turn off reveals, transitions and automatic movement.
 
-## Project explorer
+## Main page
 
-A network map that focuses on one theme at a time (chosen).
+One page that visitors scroll through, with scroll-driven effects (chosen).
 
-- The theme in focus sits in the middle as a filled green circle, with its projects around it.
-- The other themes wait at the edge as outlined circles. Clicking one zooms it into the middle (chosen).
-- Only projects in focus show their titles. The rest are small dots on the edge of their theme.
-- Solid lines tie projects to the theme in focus. Dashed lines show which other themes they share.
-- Projects come in three tiers (chosen). A higher tier has a larger dot and title on the map, and a larger card placed first in the grid. Tier 1 projects also appear on Home. The number of tiers and their sizes are proposed.
-- Titles stay legible, and never overlap each other or a theme.
-- The map moves only when someone clicks. (proposed)
-- Hovering over a project shows its summary above the map; clicking opens its page.
+1. **Name and introduction (chosen).** The name fills the first screen, then shrinks while the introduction darkens word by word. (proposed)
+2. **About, education and experience (chosen).** A green line draws down each timeline. (proposed)
+3. **Selected projects (chosen).** Tier 1 projects as large cards that stack over each other (proposed), then a button to the projects page (chosen).
+4. **Network of Taewan (chosen).** Taewan in the centre, linked to places, interests, skills and hobbies, drawn as scattered interactive 3D dust. Clicking a cluster zooms into it and shows what it connects to (chosen).
+   - Yonsei and Sciences Po sit under Education; photography, cinema, swimming and clarinet sit under Hobbies (chosen).
+   - A project's cluster size follows its tier (chosen): more grains, a wider cloud and a larger name for tier 1, the least for tier 3. Other nodes use the middle size. (proposed)
+   - Nodes are scattered unevenly, never evenly spaced; two nodes never form a straight line through the centre (chosen). Each cluster keeps its own shape between visits. (proposed)
+   - Scrolling to the section gathers the scattered dust into the network. (proposed)
+   - The first view turns slowly and stops while a name is pointed at. An open cluster faces the visitor, so every name can be read. (proposed)
+   - Names are real buttons; Escape or the button at the top left returns to Taewan. (proposed)
+   - The code loads only near the section and pauses off screen. (proposed)
+
+- Scroll effects follow the scroll position in both directions. They never take over scrolling or hide text.
+
+## Projects page
+
+A grid of every project, filtered by theme (chosen). There is no map view (chosen).
+
+- Projects come in three tiers (chosen). A higher tier has a larger card, placed first. Tier 1 projects also appear on the main page. The number of tiers and their sizes are proposed.
 - A project without text yet shows its summary but does not link to an empty page (chosen).
-- It works with mouse, touch and keyboard.
-- Keep the plain grid as an alternative view, and as the default on phones.
 
 ## Never
 
 - Decorative icons or emoji (chosen). An icon is allowed only when it carries meaning, such as an external-link arrow, a play/pause control or the light/dark toggle.
-- The metro map, or the molecule with constantly orbiting projects (chosen).
+- The metro map, the focus map, or the molecule with constantly orbiting projects (chosen).
 
 ## Before finishing a visual change
 
@@ -100,5 +109,6 @@ A network map that focuses on one theme at a time (chosen).
 
 ## Still open
 
+- The network's nodes and one-sentence notes in `src/data/network.ts` are drafts for Taewan to correct.
 - Reference sites, films or photographs whose look should influence this one.
 - Whether Taewan's own photography should appear on the site, and where.

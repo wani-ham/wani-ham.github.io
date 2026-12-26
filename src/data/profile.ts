@@ -184,7 +184,7 @@ export const experiences: Experience[] = [
   },
 ];
 
-/* Themes: circles on the map. Methods: tags on project pages. ------ */
+/* Themes: tags and filters. Methods: tags on project pages. --------- */
 export const themes: Record<string, T> = {
   quantum: { en: 'Quantum technology', ko: '양자 기술', fr: 'Technologies quantiques' },
   disinformation: {
