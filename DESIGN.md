@@ -79,6 +79,7 @@ A network map that focuses on one theme at a time (chosen).
 - Titles stay legible, and never overlap each other or a theme.
 - The map moves only when someone clicks. (proposed)
 - Hovering over a project shows its summary above the map; clicking opens its page.
+- A project without text yet shows its summary but does not link to an empty page (chosen).
 - It works with mouse, touch and keyboard.
 - Keep the plain grid as an alternative view, and as the default on phones.
 

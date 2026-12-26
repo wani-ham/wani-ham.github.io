@@ -44,7 +44,7 @@ export function initFocusMap() {
     key: el.dataset.theme!,
     ...node({ x: 0, y: 0, r: FOCUS_R }),
   }));
-  const projects = [...root.querySelectorAll<HTMLAnchorElement>('.fm-project')].map((el) => ({
+  const projects = [...root.querySelectorAll<HTMLElement>('.fm-project')].map((el) => ({
     el,
     dot: el.querySelector('i')!,
     label: el.querySelector('span')!,
@@ -254,6 +254,7 @@ export function initFocusMap() {
   for (const p of projects) {
     p.el.addEventListener('pointerenter', () => showCaption(p));
     p.el.addEventListener('focus', () => showCaption(p));
+    p.el.addEventListener('click', () => showCaption(p)); // keeps the summary up after a tap
     p.el.addEventListener('pointerleave', () => showCaption());
     p.el.addEventListener('blur', () => showCaption());
   }

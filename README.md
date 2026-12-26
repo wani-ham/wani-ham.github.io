@@ -46,6 +46,8 @@ links:
   - { label: GitHub, url: https://github.com/… }
 ```
 
+A project with no text below its header appears on the map and in the grid with its summary, but has no page of its own. The page appears as soon as you add text.
+
 A misspelt theme, method or institution key stops the build with a message saying which one.
 
 ### Translating a project

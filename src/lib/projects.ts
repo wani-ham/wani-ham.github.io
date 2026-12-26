@@ -18,6 +18,7 @@ export type Project = {
   ledTo: string[];
   tier: 1 | 2 | 3; // 1 = most important
   links: { label: string; url: string }[];
+  hasPage: boolean; // false while the English file has no text below its header
   entry: CollectionEntry<'projects'>; // entry whose body is rendered
 };
 
@@ -78,6 +79,7 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
       ledTo: d.ledTo ?? [],
       tier: d.tier ?? 3,
       links: tr?.data.links ?? d.links ?? [],
+      hasPage: !!en.body?.trim(),
       entry: tr ?? en,
     });
   }
@@ -91,7 +93,7 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
   return projects;
 }
 
+/** Projects that get their own page. */
 export async function getSlugs(): Promise<string[]> {
-  const all = await getCollection('projects');
-  return all.map((e) => split(e.id)).filter((x) => x.lang === defaultLang).map((x) => x.slug);
+  return (await getProjects(defaultLang)).filter((p) => p.hasPage).map((p) => p.slug);
 }

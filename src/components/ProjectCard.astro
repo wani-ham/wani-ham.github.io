@@ -6,8 +6,10 @@ import { formatMonth, localizedHref, useTranslations, type Lang } from '../i18n/
 interface Props { project: Project; lang: Lang }
 const { project: p, lang } = Astro.props;
 const t = useTranslations(lang);
+// Without a page there is nothing to open, so the card is not a link.
+const Card = p.hasPage ? 'a' : 'div';
 ---
-<a class="card" href={localizedHref(`/projects/${p.slug}/`, lang)} data-themes={p.themes.join(' ')}>
+<Card class:list={['card', { 'no-page': !p.hasPage }]} href={p.hasPage ? localizedHref(`/projects/${p.slug}/`, lang) : undefined} data-themes={p.themes.join(' ')}>
   <span class="card-meta">
     {formatMonth(p.date, lang)}
     {p.status !== 'done' && <span class="status">{t(`status.${p.status}`)}</span>}
@@ -15,4 +17,4 @@ const t = useTranslations(lang);
   <span class="card-title" lang={p.lang}>{p.title}</span>
   <span class="card-summary" lang={p.lang}>{p.summary}</span>
   <span class="card-tags">{p.themes.map((k) => <span>{themes[k][lang]}</span>)}</span>
-</a>
+</Card>

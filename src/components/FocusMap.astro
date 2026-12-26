@@ -20,9 +20,13 @@ const caption = (key: string, n: number) =>
       <span>{themes[key][lang]}</span>
     </button>
   ))}
-  {projects.map((p) => (
-    <a class="fm-project" href={localizedHref(`/projects/${p.slug}/`, lang)} data-tier={p.tier} data-themes={p.themes.join(' ')} data-summary={p.summary}>
+  {projects.map((p) => {
+    // Without a page the project only shows its summary, so it is a button rather than a link.
+    const Node = p.hasPage ? 'a' : 'button';
+    return (
+    <Node class="fm-project" href={p.hasPage ? localizedHref(`/projects/${p.slug}/`, lang) : undefined} type={p.hasPage ? undefined : 'button'} data-tier={p.tier} data-themes={p.themes.join(' ')} data-summary={p.summary}>
       <i aria-hidden="true"></i><span lang={p.lang}>{p.title}</span>
-    </a>
-  ))}
+    </Node>
+    );
+  })}
 </div>
