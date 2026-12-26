@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { experiences, methods, themes } from '../data/profile';
-import { defaultLang, localizedHref, type Lang } from '../i18n/ui';
+import { defaultLang, type Lang } from '../i18n/ui';
 
 export type Project = {
   slug: string;
@@ -94,57 +94,4 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
 export async function getSlugs(): Promise<string[]> {
   const all = await getCollection('projects');
   return all.map((e) => split(e.id)).filter((x) => x.lang === defaultLang).map((x) => x.slug);
-}
-
-/* ---------------- Graph data for the map ---------------- */
-export type GraphNode = {
-  id: string;
-  kind: 'project' | 'theme' | 'method' | 'institution';
-  label: string;
-  date: number; // ms, used for the build-up animation
-  href?: string;
-  summary?: string;
-  meta?: string;
-};
-export type GraphLink = { source: string; target: string; kind: string };
-
-function ym(s: string): number {
-  return Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7) || '1') - 1, 1);
-}
-
-export function buildGraph(projects: Project[], lang: Lang) {
-  const nodes: GraphNode[] = [];
-  const links: GraphLink[] = [];
-  const firstUse = new Map<string, number>();
-  const use = (id: string, t: number) => firstUse.set(id, Math.min(firstUse.get(id) ?? Infinity, t));
-
-  for (const p of projects) {
-    const t = p.date.getTime();
-    nodes.push({
-      id: `p:${p.slug}`,
-      kind: 'project',
-      label: p.title,
-      date: t,
-      href: localizedHref(`/projects/${p.slug}/`, lang),
-      summary: p.summary,
-    });
-    for (const k of p.themes) { links.push({ source: `p:${p.slug}`, target: `t:${k}`, kind: 'about' }); use(`t:${k}`, t); }
-    for (const k of p.methods) { links.push({ source: `p:${p.slug}`, target: `m:${k}`, kind: 'uses' }); use(`m:${k}`, t); }
-    for (const k of p.institutions) links.push({ source: `p:${p.slug}`, target: `i:${k}`, kind: 'at' });
-    for (const s of p.ledTo) links.push({ source: `p:${p.slug}`, target: `p:${s}`, kind: 'ledTo' });
-  }
-  for (const [k, label] of Object.entries(themes)) {
-    if (firstUse.has(`t:${k}`)) nodes.push({ id: `t:${k}`, kind: 'theme', label: label[lang], date: firstUse.get(`t:${k}`)! });
-  }
-  for (const [k, label] of Object.entries(methods)) {
-    if (firstUse.has(`m:${k}`)) nodes.push({ id: `m:${k}`, kind: 'method', label: label[lang], date: firstUse.get(`m:${k}`)! });
-  }
-  for (const e of experiences) {
-    nodes.push({ id: `i:${e.id}`, kind: 'institution', label: e.org[lang], date: ym(e.start), meta: e.role[lang] });
-    if (e.partOf) links.push({ source: `i:${e.id}`, target: `i:${e.partOf}`, kind: 'partOf' });
-  }
-  // Within one moment, show the context (institution, theme) before the project.
-  const rank = { institution: 0, theme: 1, method: 2, project: 3 } as const;
-  nodes.sort((a, b) => a.date - b.date || rank[a.kind] - rank[b.kind]);
-  return { nodes, links };
 }

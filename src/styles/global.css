@@ -4,8 +4,8 @@
   --ink: #1b1b1a;
   --muted: #6b6a66;
   --line: #e4e1da;
-  --accent: #2b47a6;
-  --accent-soft: #e8ecf8;
+  --accent: #1f4d3a;
+  --accent-soft: #e3ede7;
   --inst: #9a958c;
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif KR', 'AppleMyungjo', serif;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
@@ -20,8 +20,8 @@
     --ink: #ecebe7;
     --muted: #a09e98;
     --line: #2f2e2b;
-    --accent: #8ea6f0;
-    --accent-soft: #232a40;
+    --accent: #8fc4a6;
+    --accent-soft: #1d3328;
     --inst: #7d7970;
   }
 }
@@ -44,6 +44,18 @@ a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
+
+/* ---------- Motion (see DESIGN.md) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; animation-timing-function: ease-out; }
+  /* Base.astro adds .reveal only to content below the fold, so nothing is hidden without JavaScript. */
+  @media screen {
+    .reveal { opacity: 0; }
+    .reveal.in { opacity: 1; animation: reveal 450ms ease-out backwards; }
+  }
+}
+@keyframes reveal { from { opacity: 0; translate: 0 12px; } }
 
 /* ---------- Header / footer ---------- */
 .site-header { border-bottom: 1px solid var(--line); }
@@ -98,7 +110,7 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
   font-size: 0.95rem;
   border: 1px solid var(--ink);
 }
-.button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.button:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .button.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .button.ghost:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -149,7 +161,6 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
   color: var(--accent);
 }
 .tag-method { background: transparent; border: 1px solid var(--line); color: var(--muted); }
-.tag-institution { background: transparent; border: 1px solid var(--inst); color: var(--muted); border-radius: 3px; }
 .status { font-size: 0.72rem; padding: 0.05rem 0.45rem; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); }
 
 /* ---------- Projects tab ---------- */
@@ -159,82 +170,8 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
 .view-switch button { font: inherit; font-size: 0.9rem; padding: 0.45rem 1rem; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
 .view-switch button[aria-selected='true'] { background: var(--ink); color: var(--bg); }
 
-.map-shell { display: grid; grid-template-columns: 1fr 19rem; gap: 1rem; }
-@media (max-width: 1000px) { .map-shell { grid-template-columns: 1fr; } }
-.map-stage {
-  position: relative;
-  height: min(72vh, 680px);
-  min-height: 420px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-}
-#map { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; }
-.map-year {
-  position: absolute;
-  left: 1.25rem;
-  bottom: 0.75rem;
-  font-family: var(--serif);
-  font-size: 3.5rem;
-  color: var(--line);
-  pointer-events: none;
-  font-variant-numeric: tabular-nums;
-}
-.map-controls { position: absolute; top: 0.75rem; right: 0.75rem; display: flex; gap: 0.4rem; }
-.map-controls button {
-  font: inherit;
-  font-size: 0.8rem;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--ink);
-  cursor: pointer;
-}
-.map-controls button:hover { border-color: var(--accent); color: var(--accent); }
-.legend { position: absolute; top: 0.75rem; left: 0.9rem; right: 12rem; list-style: none; margin: 0; padding: 0; display: flex; gap: 0.9rem; font-size: 0.75rem; color: var(--muted); flex-wrap: wrap; }
-.legend li { display: flex; align-items: center; gap: 0.35rem; }
-.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-.sw-project { background: var(--ink); }
-.sw-theme { background: var(--accent); width: 13px; height: 13px; }
-.sw-method { border: 1.5px solid var(--muted); width: 8px; height: 8px; }
-.sw-institution { background: var(--inst); border-radius: 2px; }
-
-.map-panel {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1.25rem;
-  background: var(--surface);
-  align-self: start;
-  min-height: 10rem;
-}
-.panel-hint { color: var(--muted); font-size: 0.9rem; margin: 0; }
-.panel-kind { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.3rem; }
-.panel-title { font-size: 1.4rem; margin: 0 0 0.5rem; }
-.panel-meta, .panel-summary { font-size: 0.92rem; color: var(--muted); margin: 0 0 0.9rem; }
-.panel-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 1rem; }
-.panel-sub { font-size: 0.8rem; font-weight: 600; margin: 0.5rem 0 0.4rem; color: var(--muted); }
-.panel-list { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
-.panel-list li { margin-bottom: 0.3rem; }
-
-/* SVG nodes */
-.link { stroke: var(--line); stroke-width: 1.2; transition: opacity 0.5s, stroke 0.2s; }
-.link-ledTo { stroke: var(--muted); stroke-dasharray: 4 3; }
-.node { cursor: pointer; transition: opacity 0.5s; outline: none; }
-.node text { font: 12px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
-.node-theme text { font: 600 13px var(--sans); fill: var(--accent); }
-.node-method text, .node-institution text { fill: var(--muted); font-size: 11px; }
-.node-project .shape { fill: var(--ink); }
-.node-theme .shape { fill: var(--accent); }
-.node-method .shape { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
-.node-institution .shape { fill: var(--inst); }
-.node:hover .shape, .node.selected .shape, .node:focus-visible .shape { stroke: var(--accent); stroke-width: 3; }
-.enter { opacity: 0; }
-#map.has-focus .node:not(.lit), #map.has-focus .link:not(.lit) { opacity: 0.13; }
-#map.has-focus .link.lit { stroke: var(--accent); stroke-width: 1.6; }
 @media (prefers-reduced-motion: reduce) {
-  .node, .link, .card { transition: none; }
+  .card { transition: none; }
 }
 
 .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
@@ -257,4 +194,29 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
   .site-header nav { gap: 0.8rem; font-size: 0.95rem; }
   .lang-switch a { padding: 0.2rem 0.45rem; }
   .page { padding-inline: 1rem; }
+}
+
+/* ---------- Project map (focus on one theme) ---------- */
+.fm-caption { min-height: 3.2em; max-width: var(--measure); margin: 0 0 0.5rem; font-size: 0.95rem; }
+.focus-map.ready { position: relative; height: clamp(510px, calc(100vh - 290px), 680px); overflow: hidden; }
+.focus-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.focus-map line { stroke: var(--inst); stroke-width: 1; stroke-dasharray: 3 4; }
+.focus-map line.main { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: none; }
+.focus-map line.lit { stroke: var(--accent); stroke-width: 2.5; }
+.focus-map.ready :is(.fm-theme, .fm-project) { position: absolute; left: 0; top: 0; }
+/* Drawn at the size of the middle circle; focus.ts scales it down at the edge. */
+.fm-theme { width: 148px; height: 148px; padding: 0.4rem; display: grid; place-items: center; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg); color: var(--accent); font: 500 19px/1.15 var(--serif); text-align: center; cursor: pointer; transition: background 0.3s, color 0.3s; }
+.fm-theme:hover { background: var(--accent-soft); }
+.fm-theme[aria-pressed='true'] { background: var(--accent); color: var(--bg); cursor: default; }
+.fm-project { color: var(--ink); text-decoration: none; outline: none; pointer-events: none; }
+.fm-project.in-focus { pointer-events: auto; }
+.fm-project i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border: 2px solid var(--bg); border-radius: 50%; background: var(--accent); }
+.focus-map.ready .fm-project span { position: absolute; left: 0; top: 0; width: max-content; max-width: 11rem; padding: 0 0.3rem; background: var(--bg); font-size: 0.9rem; font-weight: 500; line-height: 1.25; text-align: center; text-wrap: balance; }
+.fm-project:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 3px; }
+.fm-project:focus-visible span { outline: 2px solid var(--accent); }
+.focus-map.has-hover .fm-project.in-focus:not(.lit) { opacity: 0.45; }
+@media (max-width: 700px) {
+  .focus-map.ready { height: 680px; }
+  .fm-caption { min-height: 6.4em; }
+  .focus-map.ready .fm-project span { max-width: 7.2rem; font-size: 0.8rem; }
 }

@@ -2,29 +2,15 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
 import { themes } from '../data/profile';
-import { buildGraph, getProjects } from '../lib/projects';
+import FocusMap from './FocusMap.astro';
+import { getProjects } from '../lib/projects';
 import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const projects = await getProjects(lang);
-const graph = buildGraph(projects, lang);
 const usedThemes = Object.keys(themes).filter((k) => projects.some((p) => p.themes.includes(k)));
-const payload = {
-  ...graph,
-  lang,
-  i18n: {
-    open: t('project.open'),
-    connected: t('project.connected'),
-    kinds: {
-      project: t('kind.project'),
-      theme: t('kind.theme'),
-      method: t('kind.method'),
-      institution: t('kind.institution'),
-    },
-  },
-};
 ---
 <Base lang={lang} path="/projects/" title={t('projects.title')} wide>
   <section class="projects-head">
@@ -39,25 +25,7 @@ const payload = {
   </section>
 
   <section class="view" id="view-map" data-view-panel="map">
-    <div class="map-shell">
-      <div class="map-stage">
-        <svg id="map" role="img" aria-label={t('projects.subtitle')}></svg>
-        <div class="map-year" aria-hidden="true"></div>
-        <div class="map-controls">
-          <button type="button" id="map-replay">↺ {t('map.replay')}</button>
-          <button type="button" id="map-skip">{t('map.skip')} ⏭</button>
-        </div>
-        <ul class="legend">
-          <li><span class="sw sw-project"></span>{t('kind.project')}</li>
-          <li><span class="sw sw-theme"></span>{t('kind.theme')}</li>
-          <li><span class="sw sw-method"></span>{t('kind.method')}</li>
-          <li><span class="sw sw-institution"></span>{t('kind.institution')}</li>
-        </ul>
-      </div>
-      <aside class="map-panel" id="map-panel" aria-live="polite">
-        <p class="panel-hint">{t('map.hint')}</p>
-      </aside>
-    </div>
+    <FocusMap projects={projects} lang={lang} />
   </section>
 
   <section class="view" id="view-grid" data-view-panel="grid" hidden>
@@ -72,11 +40,10 @@ const payload = {
     </div>
   </section>
 
-  <script type="application/json" id="graph-data" set:html={JSON.stringify(payload)} />
 </Base>
 
 <script>
-  import { initMap } from '../scripts/graph';
+  import { initFocusMap } from '../scripts/focus';
 
   const buttons = document.querySelectorAll<HTMLButtonElement>('.view-switch button');
   const panels = document.querySelectorAll<HTMLElement>('[data-view-panel]');
@@ -88,7 +55,7 @@ const payload = {
     if (updateHash) history.replaceState(null, '', view === 'grid' ? '#grid' : location.pathname);
     if (view === 'map' && !mapStarted) {
       mapStarted = true;
-      initMap();
+      initFocusMap();
     }
   }
   buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.view as 'map' | 'grid')));

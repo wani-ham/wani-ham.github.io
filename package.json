@@ -10,7 +10,6 @@
     "check": "astro check"
   },
   "dependencies": {
-    "astro": "^7.5.3",
-    "d3-force": "^3.0.0"
+    "astro": "^7.5.3"
   }
 }

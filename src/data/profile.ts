@@ -46,7 +46,7 @@ export const person = {
   },
 };
 
-/* Experience: shown on Home and as institution nodes on the map. --- */
+/* Experience: shown on Home and on project pages. --- */
 export type Experience = {
   id: string; // also the node id used in project frontmatter `institutions:`
   kind: 'education' | 'work' | 'association';
@@ -54,7 +54,7 @@ export type Experience = {
   role: T;
   start: string; // 'YYYY-MM'
   end?: string; // 'YYYY-MM', omit if ongoing
-  partOf?: string; // id of a parent institution, draws a link on the map
+  partOf?: string; // id of a parent institution
   showOnHome?: boolean;
 };
 
@@ -182,7 +182,7 @@ export const experiences: Experience[] = [
   },
 ];
 
-/* Themes and methods: the other node types on the map. ------------ */
+/* Themes: circles on the map. Methods: tags on project pages. ------ */
 export const themes: Record<string, T> = {
   quantum: { en: 'Quantum technology', ko: '양자 기술', fr: 'Technologies quantiques' },
   'info-integrity': { en: 'Information integrity', ko: '정보 무결성', fr: 'Intégrité de l’information' },

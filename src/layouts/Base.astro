@@ -38,5 +38,31 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      // Fade content in once as it scrolls into view. The project explorer has its own motion.
+      function initReveals() {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const targets = [
+          ...document.querySelectorAll<HTMLElement>(
+            '.section-label, .prose > *, .facts, .timeline > li, .assoc, .links ul, .card',
+          ),
+        ].filter((el) => el.getBoundingClientRect().top > innerHeight);
+
+        const observer = new IntersectionObserver((entries) => {
+          for (const { isIntersecting, target } of entries) {
+            if (!isIntersecting) continue;
+            observer.unobserve(target);
+            target.classList.add('in');
+            target.addEventListener('animationend', () => target.classList.remove('reveal', 'in'), { once: true });
+          }
+        });
+        targets.forEach((el) => {
+          el.classList.add('reveal');
+          observer.observe(el);
+        });
+      }
+      // Wait for the other page scripts: on phones, the Projects page opens its grid first.
+      document.addEventListener('DOMContentLoaded', initReveals);
+    </script>
   </body>
 </html>

@@ -15,13 +15,13 @@ npm run build      # outputs to dist/
 | What | File |
 | --- | --- |
 | Name, tagline, About text, contact links | `src/data/profile.ts` (`person`) |
-| Experience (Home timeline + institution nodes on the map) | `src/data/profile.ts` (`experiences`) |
-| Themes and methods (map nodes) | `src/data/profile.ts` (`themes`, `methods`) |
+| Experience (Home timeline, institutions on project pages) | `src/data/profile.ts` (`experiences`) |
+| Themes (circles on the map) and methods (tags on project pages) | `src/data/profile.ts` (`themes`, `methods`) |
 | Projects | `src/content/projects/en/<slug>.md` |
 | Project translations | `src/content/projects/ko/<slug>.md`, `src/content/projects/fr/<slug>.md` |
 | Interface words (buttons, labels) | `src/i18n/ui.ts` |
 | Colours and layout | `src/styles/global.css` |
-| Map behaviour and animation | `src/scripts/graph.ts` |
+| Map behaviour and animation | `src/scripts/focus.ts` |
 | CV | put your PDF at `public/cv.pdf`; the download button appears by itself |
 
 Home, the grid and the map are all generated from these files, so a new project only needs one new Markdown file.
@@ -32,15 +32,15 @@ Copy any file in `src/content/projects/en/`, rename it (the file name becomes th
 
 ```yaml
 title: …
-summary: One or two sentences, shown on cards and in the map panel.
-date: 2026-10-01          # used for ordering and for the map animation
+summary: One or two sentences, shown on cards and above the map.
+date: 2026-10-01          # used for ordering
 end: 2026-12-01           # optional
 status: done              # done | ongoing | planned
 role: …                   # optional
 themes: [info-integrity]  # keys from src/data/profile.ts
 methods: [osint]
 institutions: [sciences-po]
-ledTo: [another-slug]     # optional dashed "led to" link on the map
+ledTo: [another-slug]     # optional, lists the two as related projects
 featured: true            # the first three featured projects appear on Home
 links:
   - { label: GitHub, url: https://github.com/… }

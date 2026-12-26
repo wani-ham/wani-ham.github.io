@@ -1,0 +1,28 @@
+---
+import { themes } from '../data/profile';
+import type { Project } from '../lib/projects';
+import { localizedHref, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { projects: Project[]; lang: Lang }
+const { projects, lang } = Astro.props;
+const t = useTranslations(lang);
+const used = Object.keys(themes)
+  .map((key) => ({ key, count: projects.filter((p) => p.themes.includes(key)).length }))
+  .filter((x) => x.count > 0);
+const caption = (key: string, n: number) =>
+  `${themes[key][lang]} · ${n === 1 ? t('map.one') : t('map.many').replace('{n}', String(n))}`;
+---
+<p class="fm-caption" id="fm-caption" aria-live="polite"></p>
+<div class="focus-map" id="focus-map">
+  <svg aria-hidden="true"></svg>
+  {used.map(({ key, count }) => (
+    <button type="button" class="fm-theme" data-theme={key} data-count={count} data-caption={caption(key, count)} aria-pressed="false">
+      <span>{themes[key][lang]}</span>
+    </button>
+  ))}
+  {projects.map((p) => (
+    <a class="fm-project" href={localizedHref(`/projects/${p.slug}/`, lang)} data-themes={p.themes.join(' ')} data-summary={p.summary}>
+      <i aria-hidden="true"></i><span lang={p.lang}>{p.title}</span>
+    </a>
+  ))}
+</div>

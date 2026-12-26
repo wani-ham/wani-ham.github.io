@@ -1,0 +1,99 @@
+# Design
+
+Design preferences for Taewan HAM's personal website. Read this before changing anything visual.
+
+Items marked **(chosen)** are Taewan's stated preferences: do not change them without asking. Items marked **(proposed)** are working details that follow from those choices or from the existing site, and can be adjusted.
+
+## In one sentence
+
+A warm paper page with dark green ink accents that reads easily, moves gently, and has one thing worth playing with.
+
+## Principles
+
+1. **Playful and interactive (chosen).** Visitors should want to explore, not only read.
+2. **One signature piece (chosen).** Put the playfulness into a single memorable interactive element. The project explorer is that piece (proposed); everything around it supports it.
+3. **Connections are the story (chosen).** The project view exists to show how projects, themes and institutions relate.
+4. **Clear before clever (chosen).** Earlier project views failed here: the full network map showed everything at once and was hard to read, the metro map was rejected, and the animated molecule was too complicated.
+
+## Colour
+
+Dark green is the accent on a warm off-white background (chosen). It replaces the original blue. It is not a page background.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#fbfaf7` | `#141413` | Page |
+| `--surface` | `#ffffff` | `#1c1c1b` | Cards, panels |
+| `--ink` | `#1b1b1a` | `#ecebe7` | Text |
+| `--muted` | `#6b6a66` | `#a09e98` | Dates, secondary text |
+| `--line` | `#e4e1da` | `#2f2e2b` | Borders, dividers |
+| `--accent` | `#1f4d3a` | `#8fc4a6` | Links on hover, active states, buttons on hover, focus ring |
+| `--accent-soft` | `#e3ede7` | `#1d3328` | Tag and notice backgrounds |
+
+The exact green values are proposed; the neutrals are the site's existing ones.
+
+- Text on an accent background uses `--bg`, never fixed white. White on the dark-mode green has a contrast of only 2:1.
+- Dark green sits close to the ink colour, so never signal a link or state by colour alone. Add an underline, border or fill.
+- Use neutrals and green throughout, including the project explorer.
+- Support light and dark mode.
+
+## Typography
+
+Serif headlines with sans-serif body text (chosen).
+
+- **Serif** (`--serif`): name, page titles, tagline, card and project titles. Weight 500, line height 1.15.
+- **Sans** (`--sans`): body text, navigation, labels, dates, buttons. Body is 17px with a line height of 1.6.
+- Section labels are small uppercase sans in `--muted`.
+- Keep long text within `--measure` (44rem).
+- Every font choice must work in English, Korean and French. Korean uses `word-break: keep-all`. Check headlines in all three, because lengths differ.
+
+## Layout
+
+Balanced density (chosen): comfortable to read, with several items visible at once.
+
+- Page width is 68rem, or 84rem for the project explorer.
+- Leave about 4rem between sections and 1rem between cards.
+- Separate things with space and thin lines before reaching for boxes or shadows.
+- On phones, use a single column with no horizontal scrolling.
+
+## Motion
+
+Scroll reveals and smooth page transitions are welcome (chosen).
+
+- **Scroll:** content fades in and rises slightly, about 12px, once. It does not replay when scrolling back. (proposed)
+- **Page transitions:** a short cross-fade; a project title may carry over from the list to its page. (proposed)
+- **Timing:** 150ms for direct responses, 300–500ms for reveals and transitions, easing out. (proposed)
+- Content must be visible without JavaScript, and motion must never delay reading.
+- Under `prefers-reduced-motion`, turn off reveals, transitions and automatic movement.
+
+## Project explorer
+
+A network map that focuses on one theme at a time (chosen).
+
+- The theme in focus sits in the middle as a filled green circle, with its projects around it.
+- The other themes wait at the edge as outlined circles. Clicking one zooms it into the middle (chosen).
+- Only projects in focus show their titles. The rest are small dots on the edge of their theme.
+- Solid lines tie projects to the theme in focus. Dashed lines show which other themes they share.
+- Titles stay legible, and never overlap each other or a theme.
+- The map moves only when someone clicks. (proposed)
+- Hovering over a project shows its summary above the map; clicking opens its page.
+- It works with mouse, touch and keyboard.
+- Keep the plain grid as an alternative view, and as the default on phones.
+
+## Never
+
+- Decorative icons or emoji (chosen). An icon is allowed only when it carries meaning, such as an external-link arrow or a play/pause control.
+- The metro map, or the molecule with constantly orbiting projects (chosen).
+
+## Before finishing a visual change
+
+- [ ] Checked in light and dark mode
+- [ ] Checked at phone and desktop widths
+- [ ] Checked in English, Korean and French
+- [ ] Usable by keyboard, with a visible focus ring
+- [ ] Calm with reduced motion turned on
+- [ ] Text contrast at least 4.5:1
+
+## Still open
+
+- Reference sites, films or photographs whose look should influence this one.
+- Whether Taewan's own photography should appear on the site, and where.
