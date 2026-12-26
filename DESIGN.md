@@ -45,6 +45,7 @@ Serif headlines with sans-serif body text (chosen).
 - Section labels are small uppercase sans in `--muted`.
 - Keep long text within `--measure` (44rem).
 - Korean pages use Nanum (chosen): Nanum Myeongjo in the serif role and Nanum Gothic in the sans role. The files are served from the site itself and load on Korean pages only.
+- The name is Taewan HAM in every language, in the Latin serif. On the home page 함태완 and 咸泰完 sit centred below it, 함태완 in Chosun Gungseo and 咸泰完 in Ma Shan Zheng, a bold flowing brush (chosen). They are a drawing, `src/assets/native-names.svg`, because the Chosun font file is large and may not be modified. Sans-serif was rejected here.
 - Every font choice must work in English, Korean and French. Korean uses `word-break: keep-all`. Check headlines in all three, because lengths differ.
 
 ## Layout

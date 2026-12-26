@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
+import NativeNames from '../assets/native-names.svg';
 import { experiences, person } from '../data/profile';
 import { getProjects } from '../lib/projects';
 import { assetHref, localizedHref, useTranslations, type Lang } from '../i18n/ui';
@@ -29,7 +30,10 @@ const assoc = exp.filter((e) => e.kind === 'association');
 ---
 <Base lang={lang} path="/">
   <section class="hero">
-    <h1>{person.name[lang]}</h1>
+    <div class="name">
+      <h1>{person.name[lang]}</h1>
+      <p class="native-names" role="img" aria-label={`${person.nameHangul} ${person.nameHanja}`}><NativeNames aria-hidden="true" /></p>
+    </div>
     <p class="tagline">{person.tagline[lang]}</p>
     <div class="hero-actions">
       {hasCV && <a class="button" href={assetHref('/cv.pdf')} download>{t('home.cv')}</a>}
