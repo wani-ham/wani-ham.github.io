@@ -139,7 +139,7 @@ export const experiences: Experience[] = [
       fr: 'Licence en génie électrique et électronique, mineure en science politique et études internationales',
     },
     start: '2020-03',
-    end: '2026-02',
+    end: '2026-08',
     showOnHome: true,
   },
   {
