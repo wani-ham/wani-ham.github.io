@@ -4,8 +4,9 @@ import { defaultLang, type Lang } from '../i18n/ui';
 
 export type Project = {
   slug: string;
-  lang: Lang; // language the text is shown in
-  translated: boolean; // false when falling back to English
+  lang: Lang; // language of the title and summary
+  bodyLang: Lang; // language of the page text
+  translated: boolean; // false when the page text falls back to English
   title: string;
   summary: string;
   date: Date;
@@ -57,6 +58,7 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
     const d = en.data;
     if (!d.date) throw new Error(`Project "${slug}": the English file needs a date.`);
     const tr = local.get(slug);
+    const trBody = tr?.body?.trim() ? tr : undefined; // a translation may cover only the card
     const themesList = d.themes ?? [];
     const methodsList = d.methods ?? [];
     const instList = d.institutions ?? [];
@@ -66,7 +68,8 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
     projects.push({
       slug,
       lang: tr ? lang : defaultLang,
-      translated: lang === defaultLang || !!tr,
+      bodyLang: trBody ? lang : defaultLang,
+      translated: lang === defaultLang || !!trBody,
       title: tr?.data.title ?? d.title,
       summary: tr?.data.summary ?? d.summary,
       date: d.date,
@@ -80,7 +83,7 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
       tier: d.tier ?? 3,
       links: tr?.data.links ?? d.links ?? [],
       hasPage: !!en.body?.trim(),
-      entry: tr ?? en,
+      entry: trBody ?? en,
     });
   }
   for (const p of projects) {

@@ -54,7 +54,7 @@ A misspelt theme, method or institution key stops the build with a message sayin
 
 ### Translating a project
 
-Create `src/content/projects/fr/<same-slug>.md` with only `title`, `summary` (and optionally `role`, `links`) in the header and the translated body. Everything else is taken from the English file. Until a translation exists, the page shows the English text with a short notice.
+Create `src/content/projects/fr/<same-slug>.md` with only `title`, `summary` (and optionally `role`, `links`) in the header and the translated body. Everything else is taken from the English file. Until a translation exists, the page shows the English text with a short notice. Leave the body out to translate only the card.
 
 ## Deploy to GitHub Pages
 

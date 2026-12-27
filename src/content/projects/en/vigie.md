@@ -1,6 +1,6 @@
 ---
 title: Vigie
-summary: A citizen platform for investigating viral claims together, built on open-source methods. Winner of a challenge at the Disinformation and Democratic Sovereignty Hackathon, Adopt AI summit 2026.
+summary: Citizens investigate viral claims together, in the open. Our team won a challenge at the 2026 Adopt AI summit hackathon, and I work on platform integrity and security.
 date: 2026-12-02
 status: ongoing
 role: Platform integrity and security analyst, co-developer

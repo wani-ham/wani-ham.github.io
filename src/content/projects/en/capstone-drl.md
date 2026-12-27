@@ -1,6 +1,6 @@
 ---
 title: Deep reinforcement learning for network resources
-summary: Can AI share out a mobile network's capacity better than the usual fixed rules? A Yonsei capstone that put the question to a simulated 5G cell.
+summary: Can AI share out a mobile network better than fixed rules? In our simulated 5G cell, it cut the average delay for sensor uploads from 556 to 95 milliseconds.
 date: 2026-03-01
 end: 2026-05-01
 status: done
@@ -8,7 +8,7 @@ role: Team capstone, three students
 themes: [ai]
 methods: [deep-rl]
 institutions: [yonsei]
-tier: 2
+tier: 1
 links: []
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Quantum vs classical portfolio optimisation
-summary: Can a quantum computer pick a better stock portfolio? A benchmark of two quantum approaches against ordinary algorithms, on real market data.
+summary: Can a quantum computer pick a better stock portfolio? Not yet. I tested two quantum approaches on five years of market data to see what holds them back.
 date: 2026-11-01
 status: ongoing
 themes: [quantum]
@@ -10,7 +10,7 @@ links:
   - { label: GitHub, url: "https://github.com/wani-ham/quantum-asset-portfolio-benchmark" }
 ---
 
-Not yet, and at this size nobody expects it to. This self-directed project measures how close quantum methods get to the best answer, and what holds them back.
+With so few stocks, nobody expects a quantum computer to win. This self-directed project measures how close quantum methods get to the best answer, and what holds them back.
 
 ## The puzzle
 

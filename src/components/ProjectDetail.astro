@@ -30,8 +30,8 @@ const when = `${formatMonth(p.date, lang)}${p.end ? ` – ${formatMonth(p.end, l
 <Base lang={lang} path={`/projects/${slug}/`} title={p.title} description={p.summary}>
   <a class="back" href={localizedHref('/projects/', lang)}>← {t('project.back')}</a>
   {!p.translated && <p class="notice">{t('project.notTranslated')}</p>}
-  <article class="project" lang={p.lang}>
-    <header class="project-head">
+  <article class="project" lang={p.bodyLang}>
+    <header class="project-head" lang={p.lang}>
       <p class="project-meta">
         <span>{when}</span>
         <span class="status">{t(`status.${p.status}`)}</span>

@@ -1,6 +1,6 @@
 ---
 title: "Vigie-O: an owl for political YouTube"
-summary: A Chrome extension that puts a short viewing guide next to political YouTube videos, with context, sources and questions to ask. It never says whether a video is right or wrong.
+summary: A Chrome extension that puts context and questions beside political YouTube videos. I built it alone, from idea to release.
 date: 2026-11-15
 status: done
 role: Solo project, from idea to release
