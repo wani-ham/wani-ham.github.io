@@ -201,7 +201,7 @@ export const themes: Record<string, T> = {
     ko: '허위정보와 민주적 주권',
     fr: 'Désinformation et souveraineté démocratique',
   },
-  geoeconomics: { en: 'Geoeconomics', ko: '지경학', fr: 'Géoéconomie' },
+  geoeconomics: { en: 'Geopolitics', ko: '지정학', fr: 'Géopolitique' },
   security: { en: 'Security & conflict', ko: '안보와 분쟁', fr: 'Sécurité et conflits' },
   'east-asia': { en: 'East Asia', ko: '동아시아', fr: 'Asie de l’Est' },
   ai: { en: 'AI', ko: '인공지능', fr: 'Intelligence artificielle' },
