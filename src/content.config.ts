@@ -26,4 +26,10 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+// Full article texts, one file per article: src/content/writing/<slug>.md
+// Titles, dates and summaries are in src/data/writing.ts.
+const writing = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/writing' }),
+});
+
+export const collections = { projects, writing };

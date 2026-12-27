@@ -1,0 +1,10 @@
+---
+import ArticlePage from '../../../components/ArticlePage.astro';
+import { writing } from '../../../data/writing';
+
+export function getStaticPaths() {
+  return writing.flatMap((s) => s.articles).map(({ slug }) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+---
+<ArticlePage lang="en" slug={slug} />

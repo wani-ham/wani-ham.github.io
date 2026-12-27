@@ -26,6 +26,10 @@ const ui = {
     'network.hint': 'Choose a cluster to zoom in. Drag to turn.',
     'network.open': 'Read about the project',
     'projects.title': 'Projects',
+    'writing.title': 'Writing',
+    'writing.subtitle': 'Articles on technology, power and society, grouped by theme.',
+    'writing.original': 'First published by',
+    'writing.open': 'See my articles',
     'projects.subtitle': 'Everything so far. Filter by theme.',
     'filter.all': 'All',
     'project.back': 'All projects',
@@ -56,6 +60,10 @@ const ui = {
     'network.hint': '점 무리를 누르면 확대되고, 끌면 돌아갑니다.',
     'network.open': '프로젝트 자세히 보기',
     'projects.title': '프로젝트',
+    'writing.title': '글',
+    'writing.subtitle': '기술과 권력, 사회에 관해 쓴 글을 주제별로 모았습니다.',
+    'writing.original': '최초 게재:',
+    'writing.open': '글 목록 보기',
     'projects.subtitle': '지금까지의 모든 프로젝트입니다. 주제별로 골라 볼 수 있습니다.',
     'filter.all': '전체',
     'project.back': '전체 프로젝트',
@@ -86,6 +94,10 @@ const ui = {
     'network.hint': 'Choisissez un nuage pour zoomer. Faites glisser pour tourner.',
     'network.open': 'Lire la page du projet',
     'projects.title': 'Projets',
+    'writing.title': 'Écrits',
+    'writing.subtitle': 'Mes articles sur la technologie, le pouvoir et la société, classés par thème.',
+    'writing.original': 'Publié d’abord par',
+    'writing.open': 'Voir mes articles',
     'projects.subtitle': 'Tous mes projets à ce jour. Filtrez-les par thème.',
     'filter.all': 'Tous',
     'project.back': 'Tous les projets',
@@ -122,4 +134,9 @@ export function assetHref(path: string): string {
 export function formatMonth(date: Date | undefined, lang: Lang): string {
   if (!date) return '';
   return new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'short', timeZone: 'UTC' }).format(date);
+}
+
+/** '2026-02-28' → 'February 28, 2026' in the page language. */
+export function formatDay(date: string, lang: Lang) {
+  return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
 }

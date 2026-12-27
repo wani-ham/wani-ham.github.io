@@ -1,0 +1,13 @@
+---
+import ArticlePage from '../../../../components/ArticlePage.astro';
+import { writing } from '../../../../data/writing';
+import { otherLangs, type Lang } from '../../../../i18n/ui';
+
+export function getStaticPaths() {
+  const slugs = writing.flatMap((s) => s.articles).map((a) => a.slug);
+  return otherLangs.flatMap((lang) => slugs.map((slug) => ({ params: { lang, slug } })));
+}
+const lang = Astro.params.lang as Lang;
+const { slug } = Astro.params;
+---
+<ArticlePage lang={lang} slug={slug} />

@@ -16,6 +16,7 @@ export type NetworkNode = {
   note?: T; // one sentence, shown once the node is open
   main?: boolean; // shown around Taewan in the first view
   match?: string[]; // project themes, methods or institutions
+  page?: string; // choosing the node goes straight to this page instead of zooming in
 };
 
 export const me = {
@@ -52,7 +53,7 @@ export const nodes: NetworkNode[] = [
     note: { en: 'I play classical clarinet.', ko: '클래식 클라리넷을 연주합니다.', fr: 'Je joue de la clarinette classique.' } },
   { id: 'seoul', main: true, label: { en: 'Seoul', ko: '서울', fr: 'Séoul' },
     note: { en: 'Where I studied engineering and interned before Paris.', ko: '파리에 오기 전 공학을 공부하고 인턴으로 일한 도시입니다.', fr: 'La ville où j’ai étudié l’ingénierie et fait un stage avant Paris.' } },
-  { id: 'writing', main: true, match: ['policy-analysis', 'media-analysis'], label: { en: 'Writing', ko: '글쓰기', fr: 'Écriture' },
+  { id: 'writing', main: true, page: '/projects/writing/', match: ['policy-analysis', 'media-analysis'], label: { en: 'Writing', ko: '글쓰기', fr: 'Écriture' },
     note: { en: 'Research and policy analysis on technology and power.', ko: '기술과 권력에 관한 연구와 정책 분석을 씁니다.', fr: 'Recherche et analyse de politiques publiques sur la technologie et le pouvoir.' } },
   { id: 'swimming', label: { en: 'Swimming', ko: '수영', fr: 'Natation' },
     note: { en: 'One of the two sports I keep up, with table tennis.', ko: '탁구와 함께 즐기는 운동입니다.', fr: 'L’un de mes deux sports, avec le tennis de table.' } },

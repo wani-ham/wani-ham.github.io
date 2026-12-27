@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { writing } from '../data/writing';
+import { formatDay, localizedHref, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<Base lang={lang} path="/projects/writing/" title={t('writing.title')} description={t('writing.subtitle')}>
+  <a class="back" href={localizedHref('/projects/', lang)}>← {t('project.back')}</a>
+  <header class="writing-head">
+    <h1>{t('writing.title')}</h1>
+    <p class="lede">{t('writing.subtitle')}</p>
+  </header>
+  {writing.map(({ theme, articles }) => (
+    <section>
+      <h2 class="section-label">{theme[lang]}</h2>
+      <ul class="articles">
+        {[...articles].sort((a, b) => b.date.localeCompare(a.date)).map((a) => (
+          <li>
+            <p class="card-meta">{formatDay(a.date, lang)} · {a.publisher}</p>
+            <h3 lang={a.lang}><a href={localizedHref(`/projects/writing/${a.slug}/`, lang)}>{a.title}</a></h3>
+            <p>{a.summary[lang]}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

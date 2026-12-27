@@ -1,0 +1,28 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { writing } from '../data/writing';
+import { formatDay, localizedHref, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const t = useTranslations(lang);
+const { theme, articles } = writing.find((s) => s.articles.some((a) => a.slug === slug))!;
+const a = articles.find((x) => x.slug === slug)!;
+const entry = await getEntry('writing', slug);
+if (!entry) throw new Error(`Article "${slug}" needs its text in src/content/writing/${slug}.md.`);
+const { Content } = await render(entry);
+---
+<Base lang={lang} path={`/projects/writing/${slug}/`} title={a.title} description={a.summary[lang]}>
+  <a class="back" href={localizedHref('/projects/writing/', lang)}>← {t('writing.title')}</a>
+  {a.lang === 'en' && lang !== 'en' && <p class="notice">{t('project.notTranslated')}</p>}
+  <article class="project">
+    <header class="project-head">
+      <p class="project-meta"><span>{formatDay(a.date, lang)}</span><span>{theme[lang]}</span></p>
+      <h1 lang={a.lang}>{a.title}</h1>
+      <p class="lede">{a.summary[lang]}</p>
+    </header>
+    <div class="prose" lang={a.lang}><Content /></div>
+    <p class="card-meta">{t('writing.original')} <a href={a.url}>{a.publisher} ↗</a></p>
+  </article>
+</Base>

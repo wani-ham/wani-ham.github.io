@@ -1,7 +1,7 @@
 // The dust network. Every node is a cluster of particles; opening a node flies into it
 // and rebuilds the dust around that node and whatever it is linked to.
 
-type Node = { label: string; main: boolean; tier?: number; near: number[] };
+type Node = { label: string; main: boolean; tier?: number; page?: string; near: number[] };
 // Project clusters follow their tier; every other node is the middle size.
 const GRAINS: Record<number, number> = { 1: 2, 2: 1, 3: 0.45 };
 const WIDTH: Record<number, number> = { 1: 1.5, 2: 1, 3: 0.62 };
@@ -175,6 +175,7 @@ export function start(section: HTMLElement) {
   const labels = graph.map((n, i) => {
     const b = document.createElement('button');
     b.type = 'button';
+    if (n.page) b.setAttribute('role', 'link');
     b.textContent = n.label;
     b.hidden = true;
     if (n.tier) b.dataset.tier = String(n.tier);
@@ -191,6 +192,8 @@ export function start(section: HTMLElement) {
 
   function show(id: number, instant = false) {
     if (id === open && view.length) return;
+    const { page } = graph[id];
+    if (page) { location.assign(page); return; }
     const from = open;
     P.a.set(P.now);
     N.a.set(N.now);

@@ -274,6 +274,11 @@ body:has(.network) { overflow-x: clip; }
 .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 /* ---------- Project page ---------- */
+.writing-head { margin: 1.5rem 0 3rem; }
+.articles { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
+.articles li { padding: 1.25rem 0 1.5rem; border-top: 1px solid var(--line); }
+.articles p { margin: 0 0 0.6rem; }
+.articles h3 { font-size: 1.5rem; margin: 0.35rem 0 0.6rem; }
 .back { font-size: 0.9rem; color: var(--muted); text-decoration: none; }
 .notice { font-size: 0.9rem; background: var(--accent-soft); padding: 0.6rem 0.9rem; border-radius: 6px; max-width: var(--measure); }
 .project { margin: 2rem 0 4rem; }

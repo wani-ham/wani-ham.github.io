@@ -9,14 +9,14 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const projects = await getProjects(lang);
 
-type Item = { id: string; label: string; title: string; note: string; main: boolean; tier?: number; href?: string; textLang?: Lang };
+type Item = { id: string; label: string; title: string; note: string; main: boolean; tier?: number; href?: string; page?: string; textLang?: Lang };
 const items: Item[] = [
   { id: 'me', label: me.label[lang], title: person.name[lang], note: t('network.hint'), main: false },
   ...nodes.map((n) => {
     const e = n.main ? undefined : experiences.find((x) => x.id === n.id);
     const note = n.note?.[lang] ?? e?.role[lang];
     if (!note) throw new Error(`Network node "${n.id}" needs a note in src/data/network.ts.`);
-    return { id: n.id, label: n.label[lang], title: e?.org[lang] ?? n.label[lang], note, main: !!n.main };
+    return { id: n.id, label: n.label[lang], title: e?.org[lang] ?? n.label[lang], note, main: !!n.main, page: n.page && localizedHref(n.page, lang) };
   }),
   ...projects.map((p) => ({
     id: p.slug,
@@ -44,7 +44,7 @@ for (const p of projects) {
   const keys = [...p.themes, ...p.methods, ...p.institutions];
   nodes.filter((n) => n.match?.some((k) => keys.includes(k))).forEach((n) => join(at(p.slug), at(n.id)));
 }
-const graph = items.map((x, i) => ({ label: x.label, main: x.main, tier: x.tier, near: [...near[i]] }));
+const graph = items.map((x, i) => ({ label: x.label, main: x.main, tier: x.tier, page: x.page, near: [...near[i]] }));
 ---
 <section class="network" id="network" aria-labelledby="network-title" data-graph={JSON.stringify(graph)}>
   <h2 class="section-label" id="network-title">{t('network.title')}</h2>
@@ -59,6 +59,7 @@ const graph = items.map((x, i) => ({ label: x.label, main: x.main, tier: x.tier,
       <article>
         <h3 lang={x.textLang}>{x.title}</h3>
         <p lang={x.textLang}>{x.note}</p>
+        {x.page && <a href={x.page}>{t('writing.open')} →</a>}
         {x.href && <a href={x.href}>{t('network.open')} →</a>}
         <p class="dust-near">{[...near[i]].map((j) => items[j].label).join(' · ')}</p>
       </article>

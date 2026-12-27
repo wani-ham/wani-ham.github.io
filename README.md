@@ -19,6 +19,7 @@ npm run build      # outputs to dist/
 | Themes (tags and filters) and methods (tags on project pages) | `src/data/profile.ts` (`themes`, `methods`) |
 | Projects | `src/content/projects/en/<slug>.md` |
 | Project translations | `src/content/projects/ko/<slug>.md`, `src/content/projects/fr/<slug>.md` |
+| Articles on the Writing page, grouped by theme | `src/data/writing.ts` (title, date, summary) and `src/content/writing/<slug>.md` (full text) |
 | Interface words (buttons, labels) | `src/i18n/ui.ts` |
 | Colours and layout | `src/styles/global.css` |
 | Main page sections and scroll effects | `src/components/HomePage.astro` |

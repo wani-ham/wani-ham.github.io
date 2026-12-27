@@ -79,6 +79,7 @@ One page that visitors scroll through, with scroll-driven effects (chosen).
    - Yonsei and Sciences Po sit under Education; photography, cinema, swimming and clarinet sit under Hobbies (chosen).
    - A project's cluster size follows its tier (chosen): more grains, a wider cloud and a larger name for tier 1, the least for tier 3. Other nodes use the middle size. (proposed)
    - Nodes are scattered unevenly, never evenly spaced; two nodes never form a straight line through the centre (chosen). Each cluster keeps its own shape between visits. (proposed)
+   - Articles are not nodes. The single Writing node opens the Writing page, which lists them by theme. (chosen)
    - Scrolling to the section gathers the scattered dust into the network. (proposed)
    - The first view turns slowly and stops while a name is pointed at. An open cluster faces the visitor, so every name can be read. (proposed)
    - Names are real buttons; Escape or the button at the top left returns to Taewan. (proposed)

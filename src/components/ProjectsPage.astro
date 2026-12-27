@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
 import { themes } from '../data/profile';
 import { getProjects } from '../lib/projects';
-import { useTranslations, type Lang } from '../i18n/ui';
+import { localizedHref, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -17,6 +17,7 @@ const usedThemes = Object.keys(themes).filter((k) => projects.some((p) => p.them
       <h1>{t('projects.title')}</h1>
       <p class="lede">{t('projects.subtitle')}</p>
     </div>
+    <a class="button ghost" href={localizedHref('/projects/writing/', lang)}>{t('writing.title')} →</a>
   </section>
 
   <section>
