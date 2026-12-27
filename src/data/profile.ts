@@ -11,10 +11,11 @@ export const person = {
   name: { en: 'Taewan HAM', ko: 'Taewan HAM', fr: 'Taewan HAM' } satisfies T,
   nameHangul: '함태완',
   nameHanja: '咸泰完',
+  // \n starts a new line. *Stars* underline a key phrase.
   tagline: {
-    en: 'I was trained as an engineer. Now I work in the space between emerging technologies and the societies they land in. I want to answer the question of how technologies like quantum and AI can grow, reach new markets, and earn the trust to stay there. I believe that is how innovation becomes progress.',
-    ko: '제 출발은 엔지니어였습니다. 하지만 지금 제 관심은 과학기술 자체보다 그 기술이 우리 사회와 만나는 과정에 있습니다. 인공지능이나 양자 기술이 어떻게 성장해 새로운 시장을 만들고, 공동체의 신뢰를 얻어 지속 가능한 변화를 만들 수 있을지 그 답을 찾고 있습니다. 혁신이 세상의 진보가 되는 가능성에 이바지하고 싶습니다.',
-    fr: 'J’ai une formation d’ingénieur. Aujourd’hui, je travaille à la rencontre des technologies émergentes et des sociétés qui les accueillent. Je veux comprendre comment des technologies comme le quantique et l’IA peuvent se développer, atteindre de nouveaux marchés et gagner la confiance nécessaire pour y rester. Je crois que c’est ainsi que l’innovation devient progrès.',
+    en: 'I was trained as an engineer.\nNow I work in the space between emerging technologies and the societies they land in. I want to answer the question of how technologies like quantum and AI can *grow, reach new markets, and earn the trust to stay there*.\nI believe that is how *innovation becomes progress*.',
+    ko: '제 출발은 엔지니어였습니다.\n하지만 지금 제 관심은 과학기술 자체보다 그 기술이 우리 사회와 만나는 과정에 있습니다. 인공지능이나 양자 기술이 어떻게 성장해 *새로운 시장을 만들고, 공동체의 신뢰를 얻어* 지속 가능한 변화를 만들 수 있을지 그 답을 찾고 있습니다.\n*혁신이 세상의 진보가 되는* 가능성에 이바지하고 싶습니다.',
+    fr: 'J’ai une formation d’ingénieur.\nAujourd’hui, je travaille à la rencontre des technologies émergentes et des sociétés qui les accueillent. Je veux comprendre comment des technologies comme le quantique et l’IA peuvent *se développer, atteindre de nouveaux marchés et gagner la confiance nécessaire pour y rester*.\nJe crois que c’est ainsi que *l’innovation devient progrès*.',
   } satisfies T,
   // Small line under the tagline. Leave a language empty ('') to hide it.
   nameMeaning: {

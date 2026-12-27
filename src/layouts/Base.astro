@@ -18,7 +18,7 @@ interface Props {
 }
 const { lang, path, title, description, wide = false } = Astro.props;
 const fullTitle = title ? `${title} · ${person.name[lang]}` : person.name[lang];
-const desc = description ?? person.tagline[lang];
+const desc = description ?? person.tagline[lang].replaceAll('\n', ' ').replaceAll('*', '');
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 ---
 <!doctype html>

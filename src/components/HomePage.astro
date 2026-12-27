@@ -28,7 +28,12 @@ const timelines = [
   { label: t('home.experience'), items: exp.filter((e) => e.kind === 'work') },
 ];
 const assoc = exp.filter((e) => e.kind === 'association');
-const words = person.tagline[lang].split(' ');
+// Odd parts of the tagline sit between *stars* and are underlined. Each word is numbered so it can darken in turn.
+let wordCount = 0;
+const tagline = person.tagline[lang].split('*').map((part, i) => ({
+  key: i % 2 === 1,
+  tokens: part.split(/([ \n])/).filter(Boolean).map((text) => ({ text, i: /\s/.test(text) ? -1 : wordCount++ })),
+}));
 ---
 <Base lang={lang} path="/">
   <script is:inline>
@@ -42,8 +47,12 @@ const words = person.tagline[lang].split(' ');
         <h1>{person.name[lang]}</h1>
         <p class="native-names" role="img" aria-label={`${person.nameHangul} ${person.nameHanja}`}><NativeNames aria-hidden="true" /></p>
       </div>
-      <p class="tagline" style={`--n: ${words.length}`}>
-        {words.map((w, i) => <><span style={`--i: ${i}`}>{w}</span>{' '}</>)}
+      <p class="tagline" style={`--n: ${wordCount}`}>
+        {tagline.map(({ key, tokens }) => {
+          const words = tokens.map(({ text, i }) => (text === '\n' ? <br /> : i < 0 ? ' ' : <span style={`--i: ${i}`}>{text}</span>));
+          const numbers = tokens.map(({ i }) => i).filter((i) => i >= 0);
+          return key ? <em style={`--from: ${numbers[0]}; --count: ${numbers.length}`}>{words}</em> : words;
+        })}
       </p>
       {person.nameMeaning[lang] && <p class="name-meaning">{person.nameMeaning[lang]}</p>}
       {hasCV && <a class="button" href={assetHref('/cv.pdf')} download>{t('home.cv')}</a>}
