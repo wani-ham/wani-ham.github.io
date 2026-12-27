@@ -28,6 +28,16 @@ const timelines = [
   { label: t('home.experience'), items: exp.filter((e) => e.kind === 'work') },
 ];
 const assoc = exp.filter((e) => e.kind === 'association');
+// About paragraphs with their [text](slug) links. A project without a page stays plain text.
+const about = person.about[lang].map((p) =>
+  p.split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
+    const link = part.match(/^\[(.+)\]\((.+)\)$/);
+    if (!link) return { text: part };
+    const project = projects.find((x) => x.slug === link[2]);
+    if (!project) throw new Error(`About text links to unknown project "${link[2]}".`);
+    return { text: link[1], href: project.hasPage ? localizedHref(`/projects/${project.slug}/`, lang) : undefined };
+  }),
+);
 // Odd parts of the tagline sit between *stars* and are underlined. Each word is numbered so it can darken in turn.
 let wordCount = 0;
 const tagline = person.tagline[lang].split('*').map((part, i) => ({
@@ -64,7 +74,9 @@ const tagline = person.tagline[lang].split('*').map((part, i) => ({
     <div>
       <h2 class="section-label">{t('home.about')}</h2>
       <div class="prose">
-        {person.about[lang].map((p) => <p>{p}</p>)}
+        {about.map((parts) => (
+          <p>{parts.map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}</p>
+        ))}
       </div>
       <dl class="facts">
         <dt>{t('home.languages')}</dt>
