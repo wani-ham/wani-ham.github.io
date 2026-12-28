@@ -45,9 +45,9 @@ export const person = {
     ],
   } satisfies Record<Lang, string[]>,
   languages: {
-    en: 'Korean (native) · English (fluent, C2) · French (intermediate, B1–B2)',
-    ko: '한국어 (모국어) · 영어 (유창, C2) · 프랑스어 (중급, B1–B2)',
-    fr: 'Coréen (langue maternelle) · anglais (courant, C2) · français (intermédiaire, B1–B2)',
+    en: 'Korean (native) · English (fluent, C2) · French (intermediate, B1) · Japanese (elementary, A2)',
+    ko: '한국어 (모국어) · 영어 (유창, C2) · 프랑스어 (중급, B1) · 일본어 (초급, A2)',
+    fr: 'Coréen (langue maternelle) · anglais (courant, C2) · français (intermédiaire, B1) · japonais (élémentaire, A2)',
   } satisfies T,
   outside: {
     en: 'Photography (Honorable Mention, Tokyo International Foto Awards 2024), cinema, classical clarinet, swimming and table tennis.',

@@ -1,9 +1,9 @@
 ---
 title: Vigie
-summary: Citizens investigate viral claims together, in the open. Our team won a challenge at the 2026 Adopt AI summit hackathon, and I work on platform integrity and security.
+summary: Citizens investigate viral claims together, in the open. Our team won a challenge at the 2026 Adopt AI summit hackathon, and I lead its strategy as co-founder.
 date: 2026-12-02
 status: ongoing
-role: Platform integrity and security analyst, co-developer
+role: Strategy Lead and co-founder
 themes: [disinformation]
 methods: [osint]
 tier: 1

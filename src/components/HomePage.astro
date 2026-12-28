@@ -14,7 +14,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.tier === 1);
-const hasCV = fs.existsSync(path.join(process.cwd(), 'public', 'cv.pdf'));
+const hasCV = fs.existsSync(path.join(process.cwd(), 'public', 'Taewan-HAM-CV.pdf'));
 
 const fmt = (s: string) =>
   new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'short', timeZone: 'UTC' }).format(
@@ -65,7 +65,6 @@ const tagline = person.tagline[lang].split('*').map((part, i) => ({
         })}
       </p>
       {person.nameMeaning[lang] && <p class="name-meaning">{person.nameMeaning[lang]}</p>}
-      {hasCV && <a class="button" href={assetHref('/cv.pdf')} download>{t('home.cv')}</a>}
       <a class="scroll-cue" href="#about">{t('home.about')} ↓</a>
     </div>
   </section>
@@ -84,7 +83,10 @@ const tagline = person.tagline[lang].split('*').map((part, i) => ({
         <dt>{t('home.outside')}</dt>
         <dd>{person.outside[lang]}</dd>
       </dl>
-      {person.contact.linkedin && <a class="button ghost about-link" href={person.contact.linkedin}>{t('home.linkedin')} ↗</a>}
+      <p class="about-link">
+        {hasCV && <a class="button" href={assetHref('/Taewan-HAM-CV.pdf')} target="_blank" rel="noopener">{t('home.cv')} ↗</a>}
+        {person.contact.linkedin && <a class="button ghost" href={person.contact.linkedin}>{t('home.linkedin')} ↗</a>}
+      </p>
     </div>
     <div>
       {timelines.map(({ label, items }) => (

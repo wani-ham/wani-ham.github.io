@@ -170,7 +170,7 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
 .assoc strong { color: var(--ink); font-weight: 600; }
 
 .facts { max-width: var(--measure); margin: 1.5rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.25rem; font-size: 0.92rem; }
-.about-link { margin-top: 1.5rem; }
+.about-link { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
 @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .facts dd { margin-bottom: 0.5rem; } }

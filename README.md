@@ -25,7 +25,7 @@ npm run build      # outputs to dist/
 | Main page sections and scroll effects | `src/components/HomePage.astro` |
 | Dust network: nodes, notes, links and short project names (projects join by themselves) | `src/data/network.ts` |
 | How the dust looks and moves | `src/scripts/dust.ts` |
-| CV | put your PDF at `public/cv.pdf`; the download button appears by itself |
+| CV | replace `public/Taewan-HAM-CV.pdf`; the button in About opens it in a new tab |
 
 Home and the projects page are generated from these files, so a new project only needs one new Markdown file.
 

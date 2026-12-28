@@ -66,7 +66,7 @@ export const nodes: NetworkNode[] = [
   { id: 'tifa', label: { en: 'Tokyo Foto Awards', ko: '도쿄 국제 사진상', fr: 'Tokyo Foto Awards' },
     note: { en: 'Honorable Mention, Tokyo International Foto Awards 2024.', ko: '2024 도쿄 국제 사진상(TIFA) 가작.', fr: 'Mention honorable, Tokyo International Foto Awards 2024.' } },
   { id: 'french', label: { en: 'French', ko: '프랑스어', fr: 'Français' },
-    note: { en: 'Intermediate, B1–B2.', ko: '중급, B1–B2.', fr: 'Niveau intermédiaire, B1–B2.' } },
+    note: { en: 'Intermediate, B1.', ko: '중급, B1.', fr: 'Niveau intermédiaire, B1.' } },
   { id: 'table-tennis', label: { en: 'Table tennis', ko: '탁구', fr: 'Tennis de table' },
     note: { en: 'My other sport, next to swimming.', ko: '수영과 함께 즐기는 운동입니다.', fr: 'Mon autre sport, avec la natation.' } },
   { id: 'security', match: ['security'], label: { en: 'Security', ko: '안보', fr: 'Sécurité' },
