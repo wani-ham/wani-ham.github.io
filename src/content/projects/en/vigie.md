@@ -7,6 +7,7 @@ role: Strategy Lead and co-founder
 themes: [disinformation]
 methods: [osint]
 tier: 1
+order: 1
 links:
   - { label: Sciences Po article, url: "https://www.sciencespo.fr/institut-libre-transformations-numeriques/en/news/sciences-po-students-win-2026-adopt-ai-hackathon-with-the-tool-vigie-a-citizen-led-platform-against-disinformation/" }
 ---

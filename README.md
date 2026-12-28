@@ -45,6 +45,7 @@ methods: [osint]
 institutions: [sciences-po]
 ledTo: [another-slug]     # optional, lists the two as related projects
 notRelatedTo: [another-slug]  # optional, never lists the two as related projects
+order: 1                  # optional, place within its tier; the rest follow, newest first
 tier: 1                   # 1 = largest, also shown on Home; 2 = medium; 3 = small (default)
 links:
   - { label: GitHub, url: https://github.com/… }

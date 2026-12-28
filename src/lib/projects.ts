@@ -93,7 +93,8 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
       if (!base.has(s)) throw new Error(`Project "${p.slug}": ledTo points to unknown project "${s}".`);
     }
   }
-  projects.sort((a, b) => a.tier - b.tier || b.date.getTime() - a.date.getTime());
+  const order = (p: Project) => base.get(p.slug)!.data.order ?? Infinity;
+  projects.sort((a, b) => a.tier - b.tier || (order(a) === order(b) ? b.date.getTime() - a.date.getTime() : order(a) - order(b)));
   cache.set(lang, projects);
   return projects;
 }

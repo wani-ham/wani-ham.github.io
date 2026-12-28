@@ -23,6 +23,7 @@ const projects = defineCollection({
     ledTo: z.array(z.string()).optional(),
     notRelatedTo: z.array(z.string()).optional(), // never shown as related projects, in either direction
     tier: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(), // 1 = most important
+    order: z.number().optional(), // place within its tier; projects without one follow, newest first
     links: z.array(z.object({ label: z.string(), url: z.string() })).optional(),
   }),
 });
