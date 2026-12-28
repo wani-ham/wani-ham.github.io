@@ -17,6 +17,7 @@ export type Project = {
   methods: string[];
   institutions: string[];
   ledTo: string[];
+  notRelatedTo: string[];
   tier: 1 | 2 | 3; // 1 = most important
   links: { label: string; url: string }[];
   hasPage: boolean; // false while the English file has no text below its header
@@ -80,6 +81,7 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
       methods: methodsList,
       institutions: instList,
       ledTo: d.ledTo ?? [],
+      notRelatedTo: d.notRelatedTo ?? [],
       tier: d.tier ?? 3,
       links: tr?.data.links ?? d.links ?? [],
       hasPage: !!en.body?.trim(),

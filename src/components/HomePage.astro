@@ -111,11 +111,15 @@ const tagline = person.tagline[lang].split('*').map((part, i) => ({
   </section>
 
   <section id="projects">
-    <h2 class="section-label">{t('home.featured')}</h2>
-    <ol class="stack">
-      {featured.map((p, i) => (
-        <li data-scroll="card" style={`--i: ${i}`}><ProjectCard project={p} lang={lang} /></li>
-      ))}
+    <div class="row-head">
+      <h2 class="section-label">{t('home.featured')}</h2>
+      <div class="row-arrows" hidden>
+        <button type="button" class="chip" data-step="-1" aria-label={t('home.previous')}>←</button>
+        <button type="button" class="chip" data-step="1" aria-label={t('home.next')}>→</button>
+      </div>
+    </div>
+    <ol class="card-row">
+      {featured.map((p) => <li><ProjectCard project={p} lang={lang} /></li>)}
     </ol>
     <a class="button" href={localizedHref('/projects/', lang)}>{t('home.seeAll')} →</a>
   </section>
@@ -144,11 +148,6 @@ const tagline = person.tagline[lang].split('*').map((part, i) => ({
       stage: (el) => scrollY / (el.offsetHeight - innerHeight),
       // Timelines: how far a line at 70% of the window has travelled down the list.
       line: (el) => (innerHeight * 0.7 - el.getBoundingClientRect().top) / el.offsetHeight,
-      // Stacked cards: how much of this card the next one covers.
-      card: (el) => {
-        const next = el.nextElementSibling;
-        return next ? 1 - (next.getBoundingClientRect().top - el.getBoundingClientRect().top) / el.offsetHeight : 0;
-      },
     };
     let queued = false;
     const update = () => {
@@ -164,4 +163,24 @@ const tagline = person.tagline[lang].split('*').map((part, i) => ({
     new ResizeObserver(queue).observe(document.body);
     update();
   }
+</script>
+
+<script>
+  // Arrows for the project row. They show only when some cards are out of view.
+  const row = document.querySelector<HTMLElement>('.card-row')!;
+  const arrows = document.querySelector<HTMLElement>('.row-arrows')!;
+  const buttons = [...arrows.querySelectorAll('button')];
+  const refresh = () => {
+    const end = row.scrollWidth - row.clientWidth;
+    arrows.hidden = end < 2;
+    buttons[0].disabled = row.scrollLeft < 2;
+    buttons[1].disabled = row.scrollLeft > end - 2;
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const [first, second] = row.children as unknown as HTMLElement[];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollBy({ left: Number(b.dataset.step) * (second.offsetLeft - first.offsetLeft), behavior: calm ? 'auto' : 'smooth' });
+  }));
+  row.addEventListener('scroll', refresh, { passive: true });
+  new ResizeObserver(refresh).observe(row);
 </script>

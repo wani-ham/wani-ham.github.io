@@ -103,7 +103,7 @@ export const projectLabels: Record<string, T> = {
   'quantum-diplomacy': { en: 'Quantum diplomacy', ko: '양자 외교', fr: 'Diplomatie quantique' },
   vigie: same('Vigie'),
   'owl-extension': same('Vigie-O'),
-  'disinfo-hackathon': { en: 'Flagging short videos', ko: '숏폼 영상 신고', fr: 'Signaler des vidéos' },
+  'claim-verifier': { en: 'Claim verifier', ko: '주장 검증기', fr: 'Vérificateur' },
   'narrative-factory': same('Narrative Factory'),
   groundtruth: same('GroundTruth'),
   'chips-geoeconomics': { en: 'Chips as a weapon', ko: '무기가 된 반도체', fr: 'Les puces comme arme' },

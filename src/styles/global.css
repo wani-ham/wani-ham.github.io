@@ -214,16 +214,16 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
 .tier-3 .card-title { font-size: 1.05rem; flex: 1; }
 .tier-3 .card:not(.no-page) .card-summary { display: none; }
 
-/* Selected projects on Home: each large card slides over the one before it. */
-.stack { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 1rem; }
-.stack .card { min-height: min(26rem, 62svh); padding: clamp(1.5rem, 4vw, 3rem); gap: 1rem; }
-.stack .card-title { font-size: clamp(1.9rem, 5vw, 3.4rem); line-height: 1.1; text-wrap: balance; }
-.stack .card-summary { font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: var(--measure); }
-@media (min-height: 34rem) {
-  .scrolly .stack { gap: 20svh; }
-  .scrolly .stack li { position: sticky; top: calc(14svh + var(--i) * 1.25rem); }
-  .scrolly .stack .card { transform-origin: top; scale: calc(1 - 0.05 * var(--p, 0)); }
-}
+/* Selected projects on Home: one row that scrolls sideways, with the next card peeking in. */
+.row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.row-head .section-label { margin: 0; }
+.row-arrows:not([hidden]) { display: flex; gap: 0.4rem; }
+.row-arrows button:disabled { opacity: 0.35; cursor: default; }
+.card-row { list-style: none; margin: 0 0 1.5rem; padding: 4px 0 0.75rem; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.card-row li { flex: 0 0 min(28rem, 85%); scroll-snap-align: start; }
+.card-row .card { height: 100%; min-height: 20rem; padding: clamp(1.5rem, 3vw, 2rem); gap: 0.9rem; }
+.card-row .card-title { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; text-wrap: balance; }
+.card-row .card-summary { font-size: 1rem; }
 
 /* The dust network on Home (Network.astro and scripts/dust.ts). */
 body:has(.network) { overflow-x: clip; }

@@ -212,6 +212,7 @@ export const methods: Record<string, T> = {
   'deep-rl': { en: 'Deep reinforcement learning', ko: '심층 강화학습', fr: 'Apprentissage par renforcement profond' },
   'quantum-optimization': { en: 'Quantum optimisation', ko: '양자 최적화', fr: 'Optimisation quantique' },
   'browser-extension': { en: 'Browser extension', ko: '브라우저 확장 프로그램', fr: 'Extension de navigateur' },
+  'fact-checking': { en: 'Fact-checking', ko: '팩트체크', fr: 'Vérification des faits' },
   osint: { en: 'OSINT', ko: 'OSINT', fr: 'OSINT' },
   'game-design': { en: 'Game design', ko: '게임 디자인', fr: 'Game design' },
   'media-analysis': { en: 'Media analysis', ko: '미디어 분석', fr: 'Analyse des médias' },

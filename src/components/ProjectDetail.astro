@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
 import { experiences, methods, themes } from '../data/profile';
-import { getProjects } from '../lib/projects';
+import { getProjects, type Project } from '../lib/projects';
 import { formatMonth, localizedHref, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang; slug: string }
@@ -13,8 +13,9 @@ const projects = await getProjects(lang);
 const p = projects.find((x) => x.slug === slug)!;
 const { Content } = await render(p.entry);
 const inst = experiences.filter((e) => p.institutions.includes(e.id));
+const apart = (x: Project, other: string) => x.notRelatedTo.includes(other);
 const related = projects
-  .filter((x) => x.slug !== p.slug)
+  .filter((x) => x.slug !== p.slug && !apart(p, x.slug) && !apart(x, p.slug))
   .map((x) => ({
     x,
     score:
