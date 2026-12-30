@@ -7,6 +7,7 @@ import ProjectCard from './ProjectCard.astro';
 import NativeNames from '../assets/native-names.svg';
 import { experiences, person } from '../data/profile';
 import { getProjects } from '../lib/projects';
+import { personLd } from '../lib/seo';
 import { assetHref, localizedHref, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -45,7 +46,7 @@ const tagline = person.tagline[lang].split('*').map((part, i) => ({
   tokens: part.split(/([ \n])/).filter(Boolean).map((text) => ({ text, i: /\s/.test(text) ? -1 : wordCount++ })),
 }));
 ---
-<Base lang={lang} path="/">
+<Base lang={lang} path="/" pageTitle={t('meta.homeTitle')} description={t('meta.homeDescription')} jsonLd={personLd()}>
   <script is:inline>
     // Turns on the scroll effects before the first paint. Without it, every section is a plain, complete page.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('scrolly');

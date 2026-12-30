@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
 import { experiences, methods, themes } from '../data/profile';
 import { getProjects, type Project } from '../lib/projects';
-import { formatMonth, localizedHref, useTranslations, type Lang } from '../i18n/ui';
+import { formatMonth, languages, localizedHref, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang; slug: string }
 const { lang, slug } = Astro.props;
@@ -26,9 +26,14 @@ const related = projects
   .sort((a, b) => b.score - a.score)
   .slice(0, 3)
   .map((r) => r.x);
+// Languages this project's page text is really written in.
+const langs: Lang[] = [];
+for (const l of Object.keys(languages) as Lang[]) {
+  if ((await getProjects(l)).find((x) => x.slug === slug)?.translated) langs.push(l);
+}
 const when = `${formatMonth(p.date, lang)}${p.end ? ` – ${formatMonth(p.end, lang)}` : ''}`;
 ---
-<Base lang={lang} path={`/projects/${slug}/`} title={p.title} description={p.summary}>
+<Base lang={lang} path={`/projects/${slug}/`} title={p.title} description={p.summary} langs={langs}>
   <a class="back" href={localizedHref('/projects/', lang)}>← {t('project.back')}</a>
   {!p.translated && <p class="notice">{t('project.notTranslated')}</p>}
   <article class="project" lang={p.bodyLang}>

@@ -3,6 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { writing } from '../data/writing';
 import { formatDay, localizedHref, useTranslations, type Lang } from '../i18n/ui';
+import { personLd } from '../lib/seo';
 
 interface Props { lang: Lang; slug: string }
 const { lang, slug } = Astro.props;
@@ -13,7 +14,23 @@ const entry = await getEntry('writing', slug);
 if (!entry) throw new Error(`Article "${slug}" needs its text in src/content/writing/${slug}.md.`);
 const { Content } = await render(entry);
 ---
-<Base lang={lang} path={`/projects/writing/${slug}/`} title={a.title} description={a.summary[lang]}>
+<Base
+  lang={lang}
+  path={`/projects/writing/${slug}/`}
+  title={a.title}
+  description={a.summary[lang]}
+  langs={[a.lang]}
+  type="article"
+  jsonLd={{
+    '@type': 'Article',
+    headline: a.title,
+    description: a.summary[a.lang],
+    inLanguage: a.lang,
+    datePublished: a.date,
+    author: personLd(),
+    publisher: { '@type': 'Organization', name: a.publisher, url: a.url },
+  }}
+>
   <a class="back" href={localizedHref('/projects/writing/', lang)}>← {t('writing.title')}</a>
   {a.lang === 'en' && lang !== 'en' && <p class="notice">{t('project.notTranslated')}</p>}
   <article class="project">

@@ -6,7 +6,7 @@ import myeongjo400 from '@fontsource/nanum-myeongjo/400.css?url';
 import myeongjo700 from '@fontsource/nanum-myeongjo/700.css?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { assetHref, languages, localizedHref, type Lang } from '../i18n/ui';
+import { assetHref, defaultLang, languages, localizedHref, type Lang } from '../i18n/ui';
 import { person } from '../data/profile';
 
 interface Props {
@@ -14,12 +14,23 @@ interface Props {
   path: string; // language-free path of this page, e.g. '/projects/'
   title?: string;
   description?: string;
+  pageTitle?: string; // the whole <title>, used as is
   wide?: boolean;
+  // Languages this page is really written in. In the others it falls back to English:
+  // those copies point search engines to the English page and are left out of hreflang.
+  langs?: Lang[];
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
 }
-const { lang, path, title, description, wide = false } = Astro.props;
-const fullTitle = title ? `${title} · ${person.name[lang]}` : person.name[lang];
+const { lang, path, title, description, pageTitle, wide = false, type = 'website', jsonLd } = Astro.props;
+const langs = Astro.props.langs ?? (Object.keys(languages) as Lang[]);
+const fullTitle = pageTitle ?? (title ? `${title} · ${person.name[lang]}` : person.name[lang]);
 const desc = description ?? person.tagline[lang].replaceAll('\n', ' ').replaceAll('*', '');
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const own = langs.includes(lang);
+const canonical = site + localizedHref(path, own ? lang : defaultLang);
+const locales: Record<Lang, string> = { en: 'en_US', ko: 'ko_KR', fr: 'fr_FR' };
+const ld = jsonLd && JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -45,11 +56,20 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
     <meta name="description" content={desc} />
     <link rel="icon" href={assetHref('/favicon.svg')} type="image/svg+xml" />
     {lang === 'ko' && [gothic400, gothic700, myeongjo400, myeongjo700].map((href) => <link rel="stylesheet" href={href} />)}
-    {(Object.keys(languages) as Lang[]).map((l) => (
-      <link rel="alternate" hreflang={l} href={site + localizedHref(path, l)} />
-    ))}
+    <link rel="canonical" href={canonical} />
+    {own && langs.length > 1 && [
+      ...langs.map((l) => <link rel="alternate" hreflang={l} href={site + localizedHref(path, l)} />),
+      <link rel="alternate" hreflang="x-default" href={site + localizedHref(path, defaultLang)} />,
+    ]}
+    <link rel="sitemap" href={assetHref('/sitemap.xml')} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={person.name[lang]} />
+    <meta property="og:locale" content={locales[own ? lang : defaultLang]} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
+    <meta name="twitter:card" content="summary" />
+    {ld && <script type="application/ld+json" set:html={ld} />}
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

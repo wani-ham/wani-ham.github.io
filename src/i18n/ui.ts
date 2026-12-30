@@ -43,6 +43,9 @@ const ui = {
     'status.ongoing': 'In progress',
     'status.planned': 'Planned',
     'footer.contact': 'Contact',
+    'meta.homeTitle': 'Taewan HAM · Engineer in technology and global affairs',
+    'meta.homeDescription': 'Engineer and Sciences Po master’s student working on how AI and quantum technologies grow, reach new markets and earn public trust.',
+    'meta.projectsDescription': 'Projects by Taewan HAM in AI, quantum computing, fact-checking and technology policy: research, hackathon builds and released tools.',
     'date.present': 'present',
   },
   ko: {
@@ -79,6 +82,9 @@ const ui = {
     'status.ongoing': '진행 중',
     'status.planned': '계획',
     'footer.contact': '연락처',
+    'meta.homeTitle': '함태완 Taewan HAM · 기술과 국제관계',
+    'meta.homeDescription': '전기전자공학을 전공하고 시앙스포에서 기술과 국제관계를 공부하는 함태완입니다. 인공지능과 양자 기술이 시장을 만들고 사회의 신뢰를 얻는 과정을 탐구합니다.',
+    'meta.projectsDescription': '함태완의 프로젝트: 인공지능, 양자컴퓨팅, 팩트체크, 기술 정책 분야의 연구와 해커톤 결과물, 직접 출시한 도구를 모았습니다.',
     'date.present': '현재',
   },
   fr: {
@@ -115,6 +121,9 @@ const ui = {
     'status.ongoing': 'En cours',
     'status.planned': 'Prévu',
     'footer.contact': 'Contact',
+    'meta.homeTitle': 'Taewan HAM · Ingénieur, technologie et affaires mondiales',
+    'meta.homeDescription': 'Ingénieur et étudiant à Sciences Po, je travaille sur la façon dont l’IA et le quantique se développent, trouvent leurs marchés et gagnent la confiance.',
+    'meta.projectsDescription': 'Les projets de Taewan HAM en IA, informatique quantique, vérification des faits et politique technologique : recherche, hackathons et outils publiés.',
     'date.present': 'aujourd’hui',
   },
 } as const;

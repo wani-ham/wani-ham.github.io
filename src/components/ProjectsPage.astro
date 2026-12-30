@@ -11,7 +11,7 @@ const t = useTranslations(lang);
 const projects = await getProjects(lang);
 const usedThemes = Object.keys(themes).filter((k) => projects.some((p) => p.themes.includes(k)));
 ---
-<Base lang={lang} path="/projects/" title={t('projects.title')} wide>
+<Base lang={lang} path="/projects/" title={t('projects.title')} description={t('meta.projectsDescription')} wide>
   <section class="projects-head">
     <div>
       <h1>{t('projects.title')}</h1>
